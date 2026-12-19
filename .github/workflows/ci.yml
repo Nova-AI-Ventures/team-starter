@@ -1,0 +1,62 @@
+# Team CI (D48, team/standards.md [ci]). Cheap by design: ONE job per PR, Linux runner, hard time caps, newer pushes cancel older runs.
+# No `paths:` filter on purpose: a skipped required check stays "Pending" and blocks the PR. The job always runs and works out the
+# changed files itself; scripts/test-affected exits 0 when nothing relevant changed.
+# Fill in scripts/check, scripts/test-affected and scripts/test-all for your stack (they are no-ops with a hint until then).
+# The Node steps run only when package-lock.json exists; another stack adds its own setup + cache step the same way.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: # "ship" check: run the full suite on demand before a ship
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }} # finish every main run
+
+jobs:
+  pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
+        with:
+          node-version: 22 # same as the Codespace image
+          cache: npm
+      - name: Install
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci
+      - name: Lint + typecheck
+        run: bash scripts/check
+      - name: Changed files
+        run: git diff --name-only "origin/${{ github.base_ref }}...HEAD" > "$RUNNER_TEMP/changed.txt" && wc -l < "$RUNNER_TEMP/changed.txt"
+      - name: Affected tests
+        run: bash scripts/test-affected "$RUNNER_TEMP/changed.txt"
+
+  full:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
+        with:
+          node-version: 22 # same as the Codespace image
+          cache: npm
+      - name: Install
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci
+      - name: Lint + typecheck
+        run: bash scripts/check
+      - name: Full suite
+        run: bash scripts/test-all

@@ -1,0 +1,40 @@
+// Team workspace (D6/D7): each builder opens a Codespace from this repo, billed as the team chose on GitHub.
+// Installs the official, unmodified Claude Code and Codex CLI (both pinned) and the nova-runner; postStart starts the runner,
+// which connects OUT to Code with Nova with this workspace's pairing token. No ports are forwarded.
+{
+  "name": "Code with Nova team workspace",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "containerEnv": {
+    "CLAUDE_CODE_VERSION": "2.1.281",
+    // D35: official Codex CLI, pinned to the version the runner's codex adapter is built and tested against.
+    "CODEX_VERSION": "0.179.0",
+    // Which plan runs the agents: "claude" (default) or "codex" (the builder's ChatGPT plan).
+    "NOVA_RUNNER_BACKEND": "claude",
+    "DISABLE_AUTOUPDATER": "1",
+    "CWN_APP_URL": "https://codewithnova.com",
+    // nova-runner release served by the app (D31); post-create verifies this sha256 before unpacking.
+    "NOVA_RUNNER_VERSION": "0.2.5",
+    "NOVA_RUNNER_SHA256": "8628b18d2bece5cd5f89247426f23c7f8c707cf160922dff3199457bf1ac5b29",
+    // D39: Claude sign-in, transcripts and resume ids. Under /workspaces so they survive a container rebuild (home is wiped on
+    // every rebuild), but outside the repo folder /workspaces/<repo>, so never committed. post-create.sh makes it (mode 700).
+    "CLAUDE_CONFIG_DIR": "/workspaces/.nova/claude",
+    // D16: runner state (resume ids, worker worktrees) in /workspaces too, so agents resume after a rebuild. Outside the repo.
+    "NOVA_RUNNER_STATE": "/workspaces/.nova/runner-state"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash .devcontainer/post-start.sh",
+  "forwardPorts": [],
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["AGENTS.md"]
+    }
+  },
+  "secrets": {
+    "CWN_PAIRING_TOKEN": {
+      "description": "Pairing token for this workspace, from Code with Nova (Settings → Workspace). Not a model key."
+    }
+  }
+}

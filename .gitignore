@@ -1,0 +1,15 @@
+# Sign-in files and keys never enter the team repo (they stay in each builder's workspace).
+.env
+.env.*
+.credentials.json
+.claude/.credentials.json
+.claude/settings.local.json
+.claude/todos/
+.claude/projects/
+auth.json
+.codex/auth.json
+.codex/sessions/
+.config/nova-runner/
+# Claude config dir (D39) sits outside the repo in /workspaces/.nova; guard in case it ever lands inside.
+.nova/
+node_modules/

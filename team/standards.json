@@ -1,0 +1,137 @@
+{
+  "_note": "D48 team standards, machine-readable (Nova steward feed + H9 Settings). Same ids and titles as team/standards.md. Teams override rules in Settings (stored by Nova, read with the nova-team MCP tool standards_get); this file stays the default.",
+  "version": 1,
+  "source": "team/standards.md",
+  "rules": [
+    {
+      "id": "branch",
+      "section": "Branching and merging",
+      "title": "Short branches, small PRs, squash merge",
+      "details": "One worktree + branch per worker, a day or two at most. About 100 changed lines; split over 1000. Rebase onto main before hand-off.",
+      "params": {
+        "branch_max_days": 2,
+        "pr_lines_target": 100,
+        "pr_lines_warn": 400,
+        "pr_lines_split": 1000,
+        "merge": "squash"
+      }
+    },
+    {
+      "id": "main",
+      "section": "Branching and merging",
+      "title": "Never force-push main; the head approves every ship",
+      "details": "On free GitHub plans these are team rules checked by Nova, not enforced by GitHub.",
+      "params": {
+        "force_push_main": false,
+        "ship_approver": "head"
+      }
+    },
+    {
+      "id": "claim",
+      "section": "Conflicts",
+      "title": "Claim files on the board before editing",
+      "details": "Plan + claim first. On an overlap warning stop and ask your Shepherd. The branch that lands second resolves conflicts; never discard others' work.",
+      "params": {}
+    },
+    {
+      "id": "commit",
+      "section": "Commits and PRs",
+      "title": "Commit messages: Conventional Commits + one-line why",
+      "details": "type(scope): what changed, one line of why, board card in a Refs: footer. The PR title follows the same format.",
+      "params": {
+        "format": "conventional-commits-1.0.0"
+      }
+    },
+    {
+      "id": "localtest",
+      "section": "Tests and CI",
+      "title": "Local tests: changed area + smoke, max 10 min",
+      "details": "Only the tests for what you changed, plus smoke. No full-suite loops locally.",
+      "params": {
+        "local_test_max_min": 10
+      }
+    },
+    {
+      "id": "ci",
+      "section": "Tests and CI",
+      "title": "PR checks: lint, types, affected tests, max 10 min. Full suite on main",
+      "details": "One CI job per PR, newer pushes cancel older runs. Full suite on main and before a ship, with a time cap.",
+      "params": {
+        "ci_pr_timeout_min": 10,
+        "ci_full_timeout_min": 30,
+        "ci_pr_jobs": 1
+      }
+    },
+    {
+      "id": "batch",
+      "section": "Tests and CI",
+      "title": "Ship in batches; hotfix path for urgent",
+      "details": "Ship finished, tested changes together. Urgent: hotfix branch, smallest change + test, head approves.",
+      "params": {
+        "ship_mode": "batch"
+      }
+    },
+    {
+      "id": "regress",
+      "section": "Tests and CI",
+      "title": "Every bug fix adds a regression test",
+      "details": "The lowest-level test that would have caught the bug.",
+      "params": {}
+    },
+    {
+      "id": "feature",
+      "section": "Tests and CI",
+      "title": "New feature: tests for the happy path + main edge case",
+      "details": "Mostly unit tests; at most one end-to-end test for the happy path.",
+      "params": {
+        "e2e_per_feature_max": 1
+      }
+    },
+    {
+      "id": "flaky",
+      "section": "Tests and CI",
+      "title": "Flaky test: fix or quarantine with an owner",
+      "details": "Quarantine needs an owner and an end date. At most 1 automatic retry.",
+      "params": {
+        "auto_retries_max": 1
+      }
+    },
+    {
+      "id": "flag",
+      "section": "Tests and CI",
+      "title": "Risky feature behind a flag; rollback = revert",
+      "details": "Risky or unfinished work stays off behind a flag. Rollback = git revert of the squash commit.",
+      "params": {}
+    },
+    {
+      "id": "quality",
+      "section": "Code quality",
+      "title": "Code quality: world-standard basics",
+      "details": "Readable, small, no dead code, no secrets, validated input, least privilege, pinned deps, accessible UI. Links in team/standards.md.",
+      "params": {}
+    },
+    {
+      "id": "safety",
+      "section": "Before every ship",
+      "title": "Before ship: secrets, auth, deletes, payments, user data",
+      "details": "Check each before a ship: no secrets, auth on new routes, no data loss, payments in test mode, minimal user data.",
+      "params": {}
+    },
+    {
+      "id": "board",
+      "section": "Board and messages",
+      "title": "Board posts: plan, claim, done, blocked, question",
+      "details": "Short structured posts, decisions in the decisions log, one level up or down the tree. A message is never an approval.",
+      "params": {}
+    },
+    {
+      "id": "tokens",
+      "section": "Token economy",
+      "title": "Fresh session per task; never re-run passing tests",
+      "details": "Handoff note then a fresh session. Read only what you need, summarize logs, cheapest model that holds quality.",
+      "params": {
+        "rerun_passing_tests": false
+      }
+    }
+  ]
+}

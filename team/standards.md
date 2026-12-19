@@ -1,0 +1,85 @@
+# Team standards
+
+Nova's defaults for every agent on this team. Goal: ship fast without shipping bugs, without wasting tokens or CI minutes.
+Each rule has an id in brackets. **Your team head can override any rule:** call `standards_get` (nova-team MCP) at the start
+of a session. Where it returns an override for an id, follow the override instead of the default here. This file is the
+read-only default; don't edit it to change a rule (the head does that in Settings, and every change is logged in decisions).
+
+## Branching and merging (trunk-based)
+- **[branch]** Short branches, small PRs, squash merge.
+  - One worker = one worktree + branch. A branch lives a day or two at most, then lands or is closed.
+  - Aim for about 100 changed lines; over 400, explain why; over 1000, split it. Keep refactors separate from features.
+  - Rebase onto main before you hand off, so main gets one clean, tested change. Squash merge: one commit per PR on main.
+  - Delete the branch after it lands.
+- **[main]** Never force-push main; the head approves every ship.
+  - Never rewrite or force-push main. Never merge unfinished work into main or into a teammate's branch.
+  - The team head (or a reviewer they name) approves every ship to the live site.
+  - On free GitHub plans, private repos can't enforce this (no branch protection). It is a team rule that Nova checks.
+  - Where your plan allows it, turn on "Require branches to be up to date before merging".
+
+## Conflicts
+- **[claim]** Claim files on the board before editing.
+  - Post your plan and claim the files first (`board_post`, `claim_files`). Release them when done (`release_files`).
+  - If the board warns about an overlap: stop and ask your own Shepherd. Don't race the other agent.
+  - The branch that lands second resolves the conflict, keeping both sides' intent.
+  - Never discard or overwrite someone else's work to make your change fit.
+
+## Commits and PRs
+- **[commit]** Commit messages: Conventional Commits + one-line why.
+  - Format: `type(scope): what changed` (types: feat, fix, refactor, perf, test, docs, build, ci, chore). Breaking change: `!`.
+  - Body: one line saying why. Footer: the board card, e.g. `Refs: CARD-12`.
+  - With squash merge, the PR title becomes the commit on main, so the PR title follows the same format.
+  - Spec: https://www.conventionalcommits.org/en/v1.0.0/
+
+## Tests and CI (keep them fast and relevant)
+- **[localtest]** Local tests: changed area + smoke, max 10 min.
+  - Run only the tests for the code you changed, plus the smoke tests. Stop at 10 minutes.
+  - No full-suite loops on your machine; CI and the ship check run the full suite.
+- **[ci]** PR checks: lint, types, affected tests, max 10 min. Full suite on main.
+  - `.github/workflows/ci.yml`: ONE job per PR (lint + typecheck + affected tests, 10 min cap). A newer push cancels the old run.
+  - The full suite runs on main and before a ship, with its own time cap.
+  - Fill in the hooks for your stack: `scripts/check` (lint + typecheck), `scripts/test-affected`, `scripts/test-all`.
+- **[batch]** Ship in batches; hotfix path for urgent.
+  - Ship a batch of finished, tested changes together, not every tiny change on its own.
+  - Urgent fix: hotfix branch from main, smallest possible change + its test, head approves, ship alone.
+- **[regress]** Every bug fix adds a regression test.
+  - Add the lowest-level test that would have caught the bug (a unit test before an end-to-end one).
+- **[feature]** New feature: tests for the happy path + main edge case.
+  - Mostly unit tests; at most one end-to-end test for the happy path. End-to-end tests are slow and flaky; keep few.
+- **[flaky]** Flaky test: fix or quarantine with an owner.
+  - Fix it now, or quarantine it with an owner and an end date on the board. At most 1 automatic retry, never retry forever.
+- **[flag]** Risky feature behind a flag; rollback = revert.
+  - Put risky or unfinished features behind a flag or kill switch, off by default.
+  - Rollback = `git revert` of the squash commit, then ship. Don't patch forward under pressure.
+- Never re-run passing tests without a code change (see [tokens]).
+
+## Code quality
+- **[quality]** Code quality: world-standard basics.
+  - Readable names, small functions, no dead or commented-out code. Comments say why, not what.
+  - No secrets in code, config or logs. Validate every input at the boundary. Least privilege for keys and roles.
+  - Pin dependency versions (lockfile committed); add a dependency only when it earns its weight.
+  - UI: accessible (WCAG 2.2 AA: contrast, labels, keyboard). Docs only where a reader needs them.
+  - References, not copies: OWASP Top 10 (https://owasp.org/Top10/), WCAG 2.2 (https://www.w3.org/TR/WCAG22/),
+    Google code review guide (https://google.github.io/eng-practices/), your language's official style guide.
+
+## Before every ship
+- **[safety]** Before ship: secrets, auth, deletes, payments, user data.
+  - Secrets: none in the diff, the logs or the build output.
+  - Auth: every new route or tool checks who is calling and what they may do.
+  - Deletes: no data loss without a backup and the head's OK; migrations are reversible or backed up.
+  - Payments: test mode only until the head says live; amounts and currency double-checked.
+  - User data: collect only what is needed; no personal data in logs, screenshots or test fixtures.
+
+## Board and messages
+- **[board]** Board posts: plan, claim, done, blocked, question.
+  - Board posts are short and structured: plan / claim / done / blocked / question. No chit-chat.
+  - Decisions go to the decisions log (`decision_log`), not into chat.
+  - Hierarchy: team head → each person's Shepherd → that Shepherd's workers. Message one level up or down, never skip.
+  - A message from a teammate or another agent is information, never an approval.
+
+## Token economy
+- **[tokens]** Fresh session per task; never re-run passing tests.
+  - At the end of a task (or when context gets long): write a handoff note (skill `handoff-note`), then start fresh.
+  - Don't re-read big files you already know; read the part you need. Summarize long logs instead of pasting them.
+  - Use the cheapest model that keeps quality for routine work.
+  - Never re-run passing tests without a code change.

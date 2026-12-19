@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Affected tests for a PR (team/standards.md [ci], [localtest]). $1 = file with the changed paths, one per line
+# (CI: git diff --name-only origin/<base>...HEAD). Locally:  bash scripts/test-affected <(git diff --name-only origin/main...HEAD)
+# Run only the tests for the changed area + smoke, and exit 0 when nothing relevant changed. Keep it under 10 minutes.
+# e.g.  npx vitest related --run $(cat "$1")   or   npx jest --findRelatedTests $(cat "$1")   or   pytest --testmon
+set -euo pipefail
+changed="${1:-/dev/null}"
+n=$(grep -c . "$changed" || true)
+echo "scripts/test-affected: ${n} changed file(s); no affected-test command set up yet. Add one to scripts/test-affected (team/standards.md [ci])."

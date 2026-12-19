@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Lint + typecheck (team/standards.md [ci]). Called by CI on every PR and on main. Replace the hint with your stack's commands,
+# e.g.  npx eslint . && npx tsc --noEmit   or   ruff check . && mypy .
+set -euo pipefail
+echo "scripts/check: no lint/typecheck set up yet. Add your stack's commands to scripts/check (team/standards.md [ci])."

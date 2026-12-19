@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Full test suite (team/standards.md [ci]): runs on main and before a ship, not on every PR. Replace the hint, e.g.  npm test
+set -euo pipefail
+echo "scripts/test-all: no test suite set up yet. Add your full-suite command to scripts/test-all (team/standards.md [ci])."
