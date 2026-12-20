@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
-# Full test suite (team/standards.md [ci]): runs on main and before a ship, not on every PR. Replace the hint, e.g.  npm test
+# Full test suite (team/standards.md [ci]): runs on main and before a ship, not on every PR. Every part's `npm test`.
+# Another stack: add its full-suite command at the end.
 set -euo pipefail
-echo "scripts/test-all: no test suite set up yet. Add your full-suite command to scripts/test-all (team/standards.md [ci])."
+cd "$(dirname "$0")/.."
+. scripts/parts.sh
+mapfile -t parts < <(node_parts)
+if [ "${#parts[@]}" -eq 0 ]; then
+  echo "scripts/test-all: no parts yet (projects/<project>/<part> with a package.json). Add your full-suite command to scripts/test-all (team/standards.md [ci])."
+  exit 0
+fi
+mapfile -t w < <(ws_args "${parts[@]}")
+npm test --if-present "${w[@]}"

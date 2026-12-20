@@ -5,6 +5,24 @@ Each rule has an id in brackets. **Your team head can override any rule:** call 
 of a session. Where it returns an override for an id, follow the override instead of the default here. This file is the
 read-only default; don't edit it to change a rule (the head does that in Settings, and every change is logged in decisions).
 
+## Repo layout and scale
+- **[layout]** One folder per project, one sub-folder per deployable part; grows from one page to many apps with no restructure.
+  - Day one, even for a single page: `projects/<project>/` per independent project, with its deployable parts inside (`site/`, `app/`, `api/` ...),
+    e.g. `projects/bakery/site`. `shared/<name>` = code used by several projects. The repo root keeps only repo-wide files: `team/`, `.agents/`,
+    `.github/`, `scripts/`, `docs/`, the root `package.json` (workspaces) + lockfile.
+  - One part = one deploy: its own config, build + test scripts, preview per PR and domain. Env/secrets per project (`projects/<project>/.env.example`
+    lists the names; values live in each part's host).
+  - Parts of one project may share code inside the project folder. Across projects only through `shared/`, imported by package name; never a
+    relative import into another project. Then a whole project can later move to its own repo intact (plus the `shared/` packages it uses).
+  - CI builds, tests and deploys only the parts a change touches (a change in `shared/` or the lockfile touches every part that uses it).
+    The required PR check always runs and works out the changed parts itself.
+  - Existing repo that doesn't follow this: never restructure it on your own. New projects go into `projects/<project>/`; moving existing code is a plan you propose to the head.
+- **[scale]** New apps and services are built to scale from day one; spend only with the head's OK.
+  - Stateless: no files on the server's disk, no in-memory state between requests. Data in a managed database (D1 or managed Postgres), never files or SQLite on a server disk.
+  - Health check route, deploys only by a CI-gated merge, one-step rollback, zero downtime, slim deploys (only the changed folder builds; under 90 s).
+  - Before launch or an expected traffic jump: load test the preview (fictional data, fake payments and email, deleted after) and read error rate, CPU and duration (p99).
+  - Start on free tiers; upgrade only when a measured limit gets close. A paid plan or upgrade is a PAID action: the team head's alone.
+
 ## Branching and merging (trunk-based)
 - **[branch]** Short branches, small PRs, squash merge.
   - One worker = one worktree + branch. A branch lives a day or two at most, then lands or is closed.

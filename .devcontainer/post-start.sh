@@ -2,6 +2,7 @@
 # Codespaces wrapper (D9): the only place that knows about Codespaces. Finds the pairing token and starts the runner.
 # The runner core itself is workspace-agnostic (same runner on a laptop or VM).
 set -uo pipefail
+echo "Back to Code with Nova: ${CWN_APP_URL:-https://codewithnova.com}/app"
 runner="${NOVA_RUNNER_HOME:-$HOME/.nova/runner}/${NOVA_RUNNER_VERSION:-none}/bin/nova-runner.js"
 [ -f "$runner" ] || { echo "nova-runner not installed; skipping."; exit 0; }
 

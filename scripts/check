@@ -1,5 +1,15 @@
 #!/usr/bin/env bash
-# Lint + typecheck (team/standards.md [ci]). Called by CI on every PR and on main. Replace the hint with your stack's commands,
-# e.g.  npx eslint . && npx tsc --noEmit   or   ruff check . && mypy .
+# Lint + typecheck (team/standards.md [ci]) for every part. Called by CI on every PR and on main.
+# Node parts: each runs its own package.json scripts `lint` and `typecheck` when it has them (e.g. "lint": "eslint .", "typecheck": "tsc --noEmit").
+# Another stack: add its commands at the end, e.g.  ruff check projects/ && mypy projects/
 set -euo pipefail
-echo "scripts/check: no lint/typecheck set up yet. Add your stack's commands to scripts/check (team/standards.md [ci])."
+cd "$(dirname "$0")/.."
+. scripts/parts.sh
+mapfile -t parts < <(node_parts)
+if [ "${#parts[@]}" -eq 0 ]; then
+  echo "scripts/check: no parts yet (projects/<project>/<part> with a package.json). Add your stack's commands to scripts/check (team/standards.md [ci])."
+  exit 0
+fi
+mapfile -t w < <(ws_args "${parts[@]}")
+npm run lint --if-present "${w[@]}"
+npm run typecheck --if-present "${w[@]}"

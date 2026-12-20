@@ -1,5 +1,7 @@
 # Team brain
 
+Back to Code with Nova: https://codewithnova.com/app
+
 Every agent on this team (Claude Code, Codex, any other) starts here. This file is the single entry point
 (`CLAUDE.md` only imports it, so Claude Code loads it reliably).
 
@@ -13,6 +15,7 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 - `.agents/skills/`: team skills (`.claude/skills` points to the same folder).
 
 ## Work rules
+0. New project → `projects/<project>/<part>` (site, app, api ...), code for several projects in `shared/` (team/standards.md [layout], [scale]). Never restructure an existing repo on your own; propose a plan to the head.
 1. Before you edit: post a short plan on the team board and claim the files (`nova-team` MCP: `board_post`, `claim_files`).
 2. If the board warns about an overlap, stop and ask your Shepherd.
 3. Small commits on your own branch or worktree. Release your claims when done (`release_files`).
@@ -20,11 +23,11 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 5. Never read, copy, print or commit sign-in files or keys (`.credentials.json`, `auth.json`, `.env`, the runner token).
 
 ## Nova modules (image, video, voiceover, web search, AI chatbot, payments, and new ones)
-- At the start of a task, call `modules_list` (nova-team MCP): every module, on/off, price in whole credits (1 credit = $0.10),
-  what it does. Nova skills: see `.agents/skills/INDEX.md` (or `skills_list`, with a keyword to search). More in `docs/modules.md`.
-- When a task fits a module that is off, offer it in one line with the price from `modules_list`, e.g. "I can make that with the
-  Images module, <price> credits per image. Turn it on?" Only after the person says yes: `module_enable` (member or team owner).
-  `module_disable` the same way. The module's skill installs itself; follow its `SKILL.md`.
+- At the start of a task, call `modules_list` (nova-team MCP): every module, on/off, its price in whole credits from the Nova catalog
+  (1 credit = $0.10), what it does. Nova skills: see `.agents/skills/INDEX.md` (or `skills_list`, with a keyword to search). More in `docs/modules.md`.
+- Modules are on by default. Only the team head switches one off or back on: their agent calls `module_enable` / `module_disable`
+  after the head says yes. A member's agent asks with `owner_request {kind: "module_enable"}` and tells the person. Quote prices only
+  from `modules_list` or the tool's quote, never from memory. A module's skill installs itself; follow its `SKILL.md`.
 - Spending credits that are already in the wallet, within the caps, is fine when the person asked for the work (each media gate: after the
   person says GO in chat, call `video_approve`; never approve on your own).
 - PAID actions are the team owner's alone: buying credits, top-ups, auto top-up, raising caps, payment setup, anything that charges a card.

@@ -4,6 +4,25 @@
   "source": "team/standards.md",
   "rules": [
     {
+      "id": "layout",
+      "section": "Repo layout and scale",
+      "title": "One folder per project, one sub-folder per deployable part; grows from one page to many apps with no restructure",
+      "details": "Day one, even for one page: projects/<project>/<part> (site, app, api ...), shared/<name> for code used by several projects. Root = repo-wide files only. One part = one deploy with its own config, scripts, preview and domain; env/secrets per project. Across projects only via shared/ by package name, so a project can move to its own repo intact. CI builds/tests/deploys only touched parts; the required PR check always runs. Existing repos: never restructure on your own; new projects go into projects/<project>/; a move is a plan for the head.",
+      "params": {
+        "projects_dir": "projects",
+        "shared_dir": "shared"
+      }
+    },
+    {
+      "id": "scale",
+      "section": "Repo layout and scale",
+      "title": "New apps and services are built to scale from day one; spend only with the head's OK",
+      "details": "Stateless, data in a managed database (D1 or managed Postgres), never files or SQLite on a server disk. Health check, CI-gated merge deploys, one-step rollback, zero downtime, slim deploys under 90 s. Load test the preview with fictional data before launch or a traffic jump; read error rate, CPU and p99. Start free; upgrade on a measured limit; any paid plan is the head's call.",
+      "params": {
+        "deploy_max_s": 90
+      }
+    },
+    {
       "id": "branch",
       "section": "Branching and merging",
       "title": "Short branches, small PRs, squash merge",

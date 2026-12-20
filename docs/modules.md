@@ -6,7 +6,7 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 
 ## Credits
 - One team wallet pays for every module. Prices are whole credits; 1 credit = $0.10. Tiny items are counted in bulk
-  (for example "16 searches per credit").
+  ("N per credit"). Prices come from Nova's catalog: read them in `modules_list` or a tool's quote, never from memory or this file.
 - Redos: a valid result you ask to redo (request changes, override, a re-take) is charged again at the step price, shown first;
   a failed generation (provider error or failed quality check) is free.
 - `credits_balance` shows the balance, what is reserved for running jobs, the caps and auto top-up.
@@ -14,10 +14,11 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
   An agent or member asks with `owner_request`; the owner gets a Needs-you card with a one-tap link.
 
 ## Turning a module on or off
-- `modules_list` lists every module, whether it is on, its price and what it does.
-- An agent offers a module in one line with its price, and calls `module_enable` / `module_disable` only after the person
-  says yes. Any member (or the owner) can switch a module; Payments is turned on by the owner. Every switch is logged with
-  who did it and which agent.
+- Modules are on by default. `modules_list` lists every module, whether it is on, its price and what it does.
+- Only the **team head** switches a module off or back on (in Code with Nova, or their agent with `module_enable` /
+  `module_disable` after they say yes). Members and their agents can't; an agent asks with `owner_request {kind: "module_enable"}`.
+  Payments and media storage still need their own connect step (Stripe onboarding, Connect Cloudflare). Every switch is logged
+  with who did it and which agent.
 - Turning a module off keeps the balance; running jobs finish.
 
 ## Module skills
@@ -34,16 +35,16 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 | Discovery | `modules_list`, `skills_list`, `module_enable`, `module_disable`, `owner_request`, `credits_balance` |
 | AI Chatbot | `chatbot_get`, `chatbot_draft_update` (agents edit the draft; the owner publishes in the app) |
 | Payments (test mode) | `payments_checkout_create`, `payments_link_create`, `payments_list`, `payments_refund_request` (refunds wait for the owner) |
-| Images | `image_plan` (free), `image_create`, `image_edit`, `image_upload_asset` |
-| Voiceover | `voice_list`, `voice_preview` (free), `voice_script_draft` (free), `voice_create` |
-| Video | 15, 30 or 60 s; four steps: storyline (free) → storyboard → voiceover → final video, each GO covers only the next step at the price shown. `video_start`, `video_status`, `video_quote` (free price check), `video_approve` (with the price shown) + `video_request_changes` (only after the person says GO in chat), `video_cancel` (team head or the person who started the video), `video_override` (team head) |
-| Any media | `media_job_status`, `media_upload_asset` |
+| Images | `image_create` (a new image from a prompt, or `edit` an uploaded photo; quality standard or HD) |
+| Voiceover | `voice_create` (2 voices: coral female, cedar male; names to check with how to say them) |
+| Video | 15, 30 or 60 s; four steps: storyline (free) → storyboard → voiceover → final video, each GO covers only the next step at the price shown. At most 150 credits per video (fixed). `video_start`, `video_approve` (decision approve with the price shown, or changes + note; only after the person says it in chat). An approved step is never re-opened: start a new video |
+| Any media | `media_upload` (real assets the team owns; no photos of real people yet), `media_status` (state, files, next price, redo price), `media_cancel` (team head or the person who started the job) |
 | Web search | `web_search` (results say "Powered by Brave"; keep that line wherever you show them) |
 | Cloudflare (storage + domains) | `cloudflare_status`, `storage_test`, `domain_status`, `attach_domain` (team head) |
 
 ## What agents never do
 Paid and owner actions need the owner AND a tap in Code with Nova: buying credits, auto top-up on, raising caps, payment setup,
-connecting Cloudflare, publishing the chatbot, approving refunds, raising a job cap. Agents (even the owner's own) get `human_only` /
+connecting Cloudflare, publishing the chatbot, approving refunds. Agents (even the owner's own) get `human_only` /
 `owner_only` and send `owner_request` instead. A media gate GO may come from an agent, but only after the person says GO in chat;
 never on its own.
 

@@ -1,7 +1,8 @@
 # Team CI (D48, team/standards.md [ci]). Cheap by design: ONE job per PR, Linux runner, hard time caps, newer pushes cancel older runs.
 # No `paths:` filter on purpose: a skipped required check stays "Pending" and blocks the PR. The job always runs and works out the
 # changed files itself; scripts/test-affected exits 0 when nothing relevant changed.
-# Fill in scripts/check, scripts/test-affected and scripts/test-all for your stack (they are no-ops with a hint until then).
+# Covers every part (team/standards.md [layout]): scripts/test-affected maps the changed files to the parts in projects/<project>/<part>
+# and shared/ and runs only their tests; scripts/check and test-all run every part. No parts yet = a hint, exit 0. Required check = this job (`pr`).
 # The Node steps run only when package-lock.json exists; another stack adds its own setup + cache step the same way.
 name: ci
 

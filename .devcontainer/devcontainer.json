@@ -1,6 +1,7 @@
 // Team workspace (D6/D7): each builder opens a Codespace from this repo, billed as the team chose on GitHub.
 // Installs the official, unmodified Claude Code and Codex CLI (both pinned) and the nova-runner; postStart starts the runner,
-// which connects OUT to Code with Nova with this workspace's pairing token. No ports are forwarded.
+// which pairs itself (D93) and connects OUT to Code with Nova. No ports are forwarded. No "secrets" block: GitHub would show it as
+// 'Recommended secrets' on Create codespace (owner 2026-12-20); a CWN_PAIRING_TOKEN someone sets anyway is still read by post-start.sh.
 {
   "name": "Code with Nova team workspace",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
@@ -32,11 +33,6 @@
   "customizations": {
     "codespaces": {
       "openFiles": ["AGENTS.md"]
-    }
-  },
-  "secrets": {
-    "CWN_PAIRING_TOKEN": {
-      "description": "Optional. Workspaces pair themselves (Setup → Connect GitHub); only for a workspace that can't, from Code with Nova (Settings → Workspace). Not a model key."
     }
   }
 }

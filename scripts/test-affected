@@ -1,9 +1,30 @@
 #!/usr/bin/env bash
 # Affected tests for a PR (team/standards.md [ci], [localtest]). $1 = file with the changed paths, one per line
 # (CI: git diff --name-only origin/<base>...HEAD). Locally:  bash scripts/test-affected <(git diff --name-only origin/main...HEAD)
-# Run only the tests for the changed area + smoke, and exit 0 when nothing relevant changed. Keep it under 10 minutes.
-# e.g.  npx vitest related --run $(cat "$1")   or   npx jest --findRelatedTests $(cat "$1")   or   pytest --testmon
+# Which parts run `npm test` (their package.json script): a change in projects/<p>/<part>/ → that part; elsewhere in projects/<p>/ → every
+# part of <p>; shared/, the root package.json or package-lock.json → every part; anything else → none. Exit 0 when no part changed.
+# Keep each part's test script to the changed area + smoke, under 10 minutes. Another stack: add its mapping the same way.
 set -euo pipefail
+cd "$(dirname "$0")/.."
+. scripts/parts.sh
 changed="${1:-/dev/null}"
-n=$(grep -c . "$changed" || true)
-echo "scripts/test-affected: ${n} changed file(s); no affected-test command set up yet. Add one to scripts/test-affected (team/standards.md [ci])."
+mapfile -t parts < <(node_parts)
+if [ "${#parts[@]}" -eq 0 ]; then
+  echo "scripts/test-affected: $(grep -c . "$changed" || true) changed file(s); no parts yet. Add your stack's affected-test command (team/standards.md [ci])."
+  exit 0
+fi
+declare -A hit=()
+is_part() { local p; for p in "${parts[@]}"; do [ "$p" = "$1" ] && return 0; done; return 1; }
+while IFS= read -r f; do
+  case "$f" in
+    shared/*|package.json|package-lock.json) for p in "${parts[@]}"; do hit[$p]=1; done ;;
+    projects/*/*)
+      IFS=/ read -r _ proj sub rest <<< "$f"
+      if [ -n "$rest" ] && is_part "projects/$proj/$sub"; then hit["projects/$proj/$sub"]=1
+      else for p in "${parts[@]}"; do [[ "$p" == "projects/$proj/"* ]] && hit[$p]=1; done; fi ;;
+  esac
+done < "$changed"
+if [ "${#hit[@]}" -eq 0 ]; then echo "scripts/test-affected: no part changed."; exit 0; fi
+mapfile -t w < <(ws_args "${!hit[@]}")
+echo "scripts/test-affected: ${!hit[*]}"
+npm test --if-present "${w[@]}"
