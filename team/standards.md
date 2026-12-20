@@ -70,9 +70,16 @@ read-only default; don't edit it to change a rule (the head does that in Setting
 
 ## Bot protection (sign-in and forms)
 - **[botprotect]** Sign-in and forms: Turnstile + server verify, rate limits, no account leaks.
-  - Invisible Cloudflare Turnstile on sign-in, sign-up, reset, code send and public forms; verify every token on the server (secret from the Environment page), single use; honeypot field; a visible fallback check so real people never get stuck.
+  - Invisible Cloudflare Turnstile on sign-in, sign-up, reset, code send and public forms; verify every token on the server (secret in Cloudflare Variables and Secrets; dev value on the Environment page), single use; honeypot field; a visible fallback check so real people never get stuck.
   - Rate limits per IP and per email (Cloudflare WAF rule + the app); codes and links expire fast, work once, backoff after misses; the same answer whether an account exists or not.
-  - HTTPS only (SSL Full strict, HSTS), CSP + frame-ancestors + Referrer-Policy, cookies HttpOnly + Secure + SameSite, CSRF protection, secrets only in Environment.
+  - HTTPS only (SSL Full strict, HSTS), CSP + frame-ancestors + Referrer-Policy, cookies HttpOnly + Secure + SameSite, CSRF protection, production secrets only in Cloudflare.
+
+## Deploying a website
+- **[deploy]** Websites: Cloudflare builds from GitHub; preview per PR; merge = zero-downtime deploy.
+  - Hosting = Cloudflare Workers with Cloudflare's own GitHub connection (no deploy token in GitHub). One-time setup by the head: skill `deploy-website-cloudflare`.
+  - Every PR: CI green + the Cloudflare preview link checked on phone and desktop. Merge to main (head approves) = the only way to deploy; never `wrangler deploy` by hand.
+  - Rollback: previous version in Cloudflare (Deployments → Rollback), then `git revert` on main.
+  - Site secrets live in Cloudflare (Variables and Secrets); the Environment page holds dev values only.
 
 ## Before every ship
 - **[safety]** Before ship: secrets, auth, deletes, payments, user data.

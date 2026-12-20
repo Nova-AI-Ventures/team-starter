@@ -16,11 +16,13 @@
     "DISABLE_AUTOUPDATER": "1",
     "CWN_APP_URL": "https://codewithnova.com",
     // nova-runner release served by the app (D31); post-create verifies this sha256 before unpacking.
-    "NOVA_RUNNER_VERSION": "0.2.6",
-    "NOVA_RUNNER_SHA256": "b588fb419281b66d5819e1134dd8a05b4982916c316e99d0a53f713da073aef3",
+    "NOVA_RUNNER_VERSION": "0.2.9",
+    "NOVA_RUNNER_SHA256": "8d047b1b2709ad96cde41d83798671c05e30c2aa47b48a1340fe881d7ac64a46",
     // D39: Claude sign-in, transcripts and resume ids. Under /workspaces so they survive a container rebuild (home is wiped on
     // every rebuild), but outside the repo folder /workspaces/<repo>, so never committed. post-create.sh makes it (mode 700).
     "CLAUDE_CONFIG_DIR": "/workspaces/.nova/claude",
+    // D93: Codex sign-in (auth.json) + config likewise: under /workspaces so a rebuild keeps it, outside the repo folder, never committed.
+    "CODEX_HOME": "/workspaces/.nova/codex",
     // D16: runner state (resume ids, worker worktrees) in /workspaces too, so agents resume after a rebuild. Outside the repo.
     "NOVA_RUNNER_STATE": "/workspaces/.nova/runner-state"
   },
@@ -34,7 +36,7 @@
   },
   "secrets": {
     "CWN_PAIRING_TOKEN": {
-      "description": "Pairing token for this workspace, from Code with Nova (Settings → Workspace). Not a model key."
+      "description": "Optional. Workspaces pair themselves (Setup → Connect GitHub); only for a workspace that can't, from Code with Nova (Settings → Workspace). Not a model key."
     }
   }
 }

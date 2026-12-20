@@ -121,7 +121,14 @@
       "id": "botprotect",
       "section": "Bot protection (sign-in and forms)",
       "title": "Sign-in and forms: Turnstile + server verify, rate limits, no account leaks",
-      "details": "Invisible Turnstile + server-side verify (single use) on sign-in, sign-up, reset, code send, public forms, with a visible fallback. Rate limits per IP + email, short single-use codes, same answer for unknown accounts. HTTPS/HSTS, security headers, secure cookies, CSRF, secrets only in Environment.",
+      "details": "Invisible Turnstile + server-side verify (single use) on sign-in, sign-up, reset, code send, public forms, with a visible fallback. Rate limits per IP + email, short single-use codes, same answer for unknown accounts. HTTPS/HSTS, security headers, secure cookies, CSRF, production secrets only in Cloudflare (Environment = dev values).",
+      "params": {}
+    },
+    {
+      "id": "deploy",
+      "section": "Deploying a website",
+      "title": "Websites: Cloudflare builds from GitHub; preview per PR; merge = zero-downtime deploy",
+      "details": "Cloudflare Workers via Cloudflare's own GitHub connection (no deploy token in GitHub); one-time setup by the head with skill deploy-website-cloudflare. Every PR: CI green + Cloudflare preview checked on phone and desktop. Merge to main (head approves) is the only deploy; never wrangler deploy by hand. Rollback in Cloudflare, then git revert. Site secrets in Cloudflare; Environment = dev values.",
       "params": {}
     },
     {

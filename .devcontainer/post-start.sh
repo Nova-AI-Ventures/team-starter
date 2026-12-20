@@ -6,8 +6,13 @@ runner="${NOVA_RUNNER_HOME:-$HOME/.nova/runner}/${NOVA_RUNNER_VERSION:-none}/bin
 [ -f "$runner" ] || { echo "nova-runner not installed; skipping."; exit 0; }
 
 token_file="${HOME}/.config/nova-runner/token"
+mkdir -p "${HOME}/.cache/nova-runner"
+# D93: no token yet → this Codespace pairs itself (its own GitHub sign-in proves who opened which team repo). No token copy.
 if [ -z "${CWN_PAIRING_TOKEN:-}" ] && [ ! -f "$token_file" ]; then
-  echo "No pairing token yet: add the Codespaces secret CWN_PAIRING_TOKEN (from Code with Nova), then rebuild or restart."
+  node "$runner" pair --app "${CWN_APP_URL}" >>"${HOME}/.cache/nova-runner/runner.log" 2>&1 || true
+fi
+if [ -z "${CWN_PAIRING_TOKEN:-}" ] && [ ! -f "$token_file" ]; then
+  echo "Not paired yet: open Setup in Code with Nova and tap Connect GitHub again (log: ~/.cache/nova-runner/runner.log)."
   exit 0
 fi
 if [ -z "${CWN_PAIRING_TOKEN:-}" ] && [ "$(stat -c %a "$token_file")" != "600" ]; then

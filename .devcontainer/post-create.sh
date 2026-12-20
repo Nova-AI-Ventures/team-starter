@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Runs once when the workspace is created. Installs the official Claude Code and Codex CLI (pinned, unmodified) and the nova-runner.
 set -euo pipefail
-# D39: CLAUDE_CONFIG_DIR (devcontainer.json) lives in /workspaces, outside this repo, so it survives rebuilds.
+# D39: CLAUDE_CONFIG_DIR (devcontainer.json) lives in /workspaces, outside this repo, so it survives rebuilds. D93: CODEX_HOME too.
 # D16: NOVA_RUNNER_STATE (resume ids, worker worktrees) likewise; the runner also creates it (0700) if missing.
-for cfg in "${CLAUDE_CONFIG_DIR:?set in devcontainer.json}" "${NOVA_RUNNER_STATE:?set in devcontainer.json}"; do
+for cfg in "${CLAUDE_CONFIG_DIR:?set in devcontainer.json}" "${CODEX_HOME:?set in devcontainer.json}" "${NOVA_RUNNER_STATE:?set in devcontainer.json}"; do
   mkdir -p "$cfg" 2>/dev/null || { sudo mkdir -p "$cfg" && sudo chown -R "$(id -u):$(id -g)" "$(dirname "$cfg")"; }
   chmod 700 "$cfg"
 done
@@ -19,8 +19,4 @@ sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap || echo "bubbl
 
 # nova-runner (D31): pinned release from the app, sha256-verified, installed outside the repo (~/.nova/runner/<version>).
 bash .devcontainer/install-runner.sh || echo "nova-runner not installed; the workspace still works for manual claude use."
-if [ "${NOVA_RUNNER_BACKEND:-claude}" = "codex" ]; then
-  echo "Next: run 'codex login --device-auth' once to sign in with your own ChatGPT plan. Your sign-in stays in this workspace."
-else
-  echo "Next: run 'claude' once to sign in with your own Claude account. Your sign-in stays in this workspace."
-fi
+echo "Next: in Code with Nova Setup, tap Claude or OpenAI (Codex) to sign in with your own plan. Your sign-in stays in this workspace."

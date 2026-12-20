@@ -39,14 +39,18 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 | Video | 15, 30 or 60 s; four steps: storyline (free) → storyboard → voiceover → final video, each GO covers only the next step at the price shown. `video_start`, `video_status`, `video_quote` (free price check), `video_approve` (with the price shown) + `video_request_changes` (only after the person says GO in chat), `video_cancel` (team head or the person who started the video), `video_override` (team head) |
 | Any media | `media_job_status`, `media_upload_asset` |
 | Web search | `web_search` (results say "Powered by Brave"; keep that line wherever you show them) |
-| Storage | `storage_status`, `storage_setup_guide`, `storage_test` |
+| Cloudflare (storage + domains) | `cloudflare_status`, `storage_test`, `domain_status`, `attach_domain` (team head) |
 
 ## What agents never do
 Paid and owner actions need the owner AND a tap in Code with Nova: buying credits, auto top-up on, raising caps, payment setup,
-connecting storage, publishing the chatbot, approving refunds, raising a job cap. Agents (even the owner's own) get `human_only` /
+connecting Cloudflare, publishing the chatbot, approving refunds, raising a job cap. Agents (even the owner's own) get `human_only` /
 `owner_only` and send `owner_request` instead. A media gate GO may come from an agent, but only after the person says GO in chat;
 never on its own.
 
-## Storage
-Images, voiceovers and video are saved in your team's own Cloudflare R2 bucket. `storage_setup_guide` walks you through it;
-only the team owner connects it, on a page in Code with Nova. Never paste storage keys into a chat.
+## Cloudflare (storage + domains)
+Images, voiceovers and video are saved in your team's own Cloudflare R2, and your domains run on the same Cloudflare account.
+There is ONE connection for both, and only the team head makes it: Settings → **Connect Cloudflare**. The head creates one
+Cloudflare API token and pastes it once on that screen (never in a chat, never on the Environment page); Nova does the rest and
+shows "Connected". `cloudflare_status` says whether it is connected and, when not, returns the permission lines and the
+token link (`fix_url`) from Nova: pass them on exactly, never your own list.
+A missing permission comes back as one line with its fix link. Anyone else sends `owner_request {kind: "storage_connect"}`.

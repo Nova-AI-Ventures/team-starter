@@ -13,3 +13,6 @@ auth.json
 # Claude config dir (D39) sits outside the repo in /workspaces/.nova; guard in case it ever lands inside.
 .nova/
 node_modules/
+# Nova module skills: the skill index and the runner's staging folder are written by the runner, never committed (D80).
+.agents/skills/INDEX.md
+.agents/.staging/

@@ -21,7 +21,7 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 
 ## Nova modules (image, video, voiceover, web search, AI chatbot, payments, and new ones)
 - At the start of a task, call `modules_list` (nova-team MCP): every module, on/off, price in whole credits (1 credit = $0.10),
-  what it does. `skills_list` shows the installed module skills in `.agents/skills/<module>/`. More in `docs/modules.md`.
+  what it does. Nova skills: see `.agents/skills/INDEX.md` (or `skills_list`, with a keyword to search). More in `docs/modules.md`.
 - When a task fits a module that is off, offer it in one line with the price from `modules_list`, e.g. "I can make that with the
   Images module, <price> credits per image. Turn it on?" Only after the person says yes: `module_enable` (member or team owner).
   `module_disable` the same way. The module's skill installs itself; follow its `SKILL.md`.
