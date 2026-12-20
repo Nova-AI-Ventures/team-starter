@@ -62,6 +62,18 @@ read-only default; don't edit it to change a rule (the head does that in Setting
   - References, not copies: OWASP Top 10 (https://owasp.org/Top10/), WCAG 2.2 (https://www.w3.org/TR/WCAG22/),
     Google code review guide (https://google.github.io/eng-practices/), your language's official style guide.
 
+## Bot friendly (websites)
+- **[botfriendly]** Public pages: real HTML, meta + schema, sitemap; good bots welcome.
+  - Real HTML on first load (server render or prerender), semantic tags, one h1, alt text, phone-first, fast (Core Web Vitals).
+  - Every page: title, meta description, canonical, Open Graph; schema.org JSON-LD that fits (Organization, LocalBusiness, Product).
+  - robots.txt linking sitemap.xml; 301 moved pages and extra domains to one primary domain; never block verified bots; private, admin and preview pages noindex. Recipes: skill `web-build-standards`.
+
+## Bot protection (sign-in and forms)
+- **[botprotect]** Sign-in and forms: Turnstile + server verify, rate limits, no account leaks.
+  - Invisible Cloudflare Turnstile on sign-in, sign-up, reset, code send and public forms; verify every token on the server (secret from the Environment page), single use; honeypot field; a visible fallback check so real people never get stuck.
+  - Rate limits per IP and per email (Cloudflare WAF rule + the app); codes and links expire fast, work once, backoff after misses; the same answer whether an account exists or not.
+  - HTTPS only (SSL Full strict, HSTS), CSP + frame-ancestors + Referrer-Policy, cookies HttpOnly + Secure + SameSite, CSRF protection, secrets only in Environment.
+
 ## Before every ship
 - **[safety]** Before ship: secrets, auth, deletes, payments, user data.
   - Secrets: none in the diff, the logs or the build output.

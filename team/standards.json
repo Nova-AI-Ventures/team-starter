@@ -111,6 +111,20 @@
       "params": {}
     },
     {
+      "id": "botfriendly",
+      "section": "Bot friendly (websites)",
+      "title": "Public pages: real HTML, meta + schema, sitemap; good bots welcome",
+      "details": "Real HTML on first load, one h1, alt text, fast. Title, description, canonical, Open Graph, JSON-LD per page. robots.txt + sitemap.xml, one primary domain (301), verified bots allowed, private pages noindex.",
+      "params": {}
+    },
+    {
+      "id": "botprotect",
+      "section": "Bot protection (sign-in and forms)",
+      "title": "Sign-in and forms: Turnstile + server verify, rate limits, no account leaks",
+      "details": "Invisible Turnstile + server-side verify (single use) on sign-in, sign-up, reset, code send, public forms, with a visible fallback. Rate limits per IP + email, short single-use codes, same answer for unknown accounts. HTTPS/HSTS, security headers, secure cookies, CSRF, secrets only in Environment.",
+      "params": {}
+    },
+    {
       "id": "safety",
       "section": "Before every ship",
       "title": "Before ship: secrets, auth, deletes, payments, user data",
