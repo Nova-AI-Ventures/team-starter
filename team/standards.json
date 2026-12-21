@@ -49,7 +49,7 @@
       "id": "claim",
       "section": "Conflicts",
       "title": "Claim files on the board before editing",
-      "details": "Plan + claim first. On an overlap warning stop and ask your Shepherd. The branch that lands second resolves conflicts; never discard others' work.",
+      "details": "Plan + claim first. Shepherds post the plan; every agent claims its files inside its lane. On an overlap warning stop and ask your Shepherd. The branch that lands second resolves conflicts; never discard others' work.",
       "params": {}
     },
     {
@@ -175,7 +175,7 @@
       "id": "board",
       "section": "Board and messages",
       "title": "Board posts: plan, claim, done, blocked, question",
-      "details": "Short structured posts, decisions in the decisions log, one level up or down the tree. A message is never an approval.",
+      "details": "Short structured posts, decisions in the decisions log, one level up or down the tree. Shepherds post; workers report to their own Shepherd (worker_state), never on the board. A message is never an approval.",
       "params": {}
     },
     {

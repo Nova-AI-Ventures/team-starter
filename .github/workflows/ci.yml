@@ -4,6 +4,7 @@
 # Covers every part (team/standards.md [layout]): scripts/test-affected maps the changed files to the parts in projects/<project>/<part>
 # and shared/ and runs only their tests; scripts/check and test-all run every part. No parts yet = a hint, exit 0. Required check = this job (`pr`).
 # The Node steps run only when package-lock.json exists; another stack adds its own setup + cache step the same way.
+# Agent files + lane check (team/TEAM-GUIDELINES.md) use the runner's own node, so they run on every stack.
 name: ci
 
 on:
@@ -38,8 +39,22 @@ jobs:
         run: npm ci
       - name: Lint + typecheck
         run: bash scripts/check
+      - name: Agent files
+        run: node scripts/agent-files
       - name: Changed files
-        run: git diff --name-only "origin/${{ github.base_ref }}...HEAD" > "$RUNNER_TEMP/changed.txt" && wc -l < "$RUNNER_TEMP/changed.txt"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git diff --name-only --no-renames "origin/$BASE_REF...HEAD" > "$RUNNER_TEMP/changed.txt" && wc -l < "$RUNNER_TEMP/changed.txt"
+      - name: Lane check
+        env: # via env, never inlined into the script (branch names are user input)
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        # the BASE ref's copy of the script, never the PR's (a PR could replace it with an always-ok one); none on the base yet = skip
+        run: |
+          if git show "origin/$BASE_REF:scripts/lane-check" > "$RUNNER_TEMP/lane-check" 2>/dev/null; then
+            node "$RUNNER_TEMP/lane-check" "$RUNNER_TEMP/changed.txt" "$HEAD_REF" "origin/$BASE_REF" "$PR_AUTHOR"
+          else echo "lane-check: skipped, not on $BASE_REF yet."; fi
       - name: Affected tests
         run: bash scripts/test-affected "$RUNNER_TEMP/changed.txt"
 
@@ -59,5 +74,7 @@ jobs:
         run: npm ci
       - name: Lint + typecheck
         run: bash scripts/check
+      - name: Agent files
+        run: node scripts/agent-files
       - name: Full suite
         run: bash scripts/test-all

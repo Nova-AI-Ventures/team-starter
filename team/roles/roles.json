@@ -1,0 +1,12 @@
+{
+  "_note": "Worker roles (team/standards.md [roles]). spawn_worker {role} picks one; the runner puts team/roles/<role>.md in front of the worker's task and names its skills (a skill that is not installed is skipped). Old role names stay accepted through aliases. Same ids as the briefs.",
+  "version": 1,
+  "aliases": { "general": "dev", "ui": "designer", "tests": "tester" },
+  "roles": [
+    { "id": "dev", "brief": "team/roles/dev.md", "skills": ["board-posting", "handoff-note", "web-build-standards"] },
+    { "id": "designer", "brief": "team/roles/designer.md", "skills": ["board-posting", "handoff-note", "web-build-standards", "image"] },
+    { "id": "researcher", "brief": "team/roles/researcher.md", "skills": ["handoff-note", "web-search"] },
+    { "id": "tester", "brief": "team/roles/tester.md", "skills": ["board-posting", "handoff-note", "run-tests"] },
+    { "id": "review", "brief": "team/roles/review.md", "skills": ["handoff-note"] }
+  ]
+}

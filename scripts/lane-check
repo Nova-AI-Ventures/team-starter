@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+// Lane check (team/standards.md [roles], [claim], [ci]). Called by CI on every PR, after the changed-files step.
+// Every changed file must sit in the PR seat's own lane (team/lanes.json, written by Nova from the lanes your Lead sets; team/shepherd.md).
+// A path no lane covers is the Lead's lane, and so is an open lane ("seat": null); team/notes/ is free for every seat. The seat = the PR author's
+// login (GitHub sets it; a branch name is anyone's choice). A wip/<login>/... branch is only a cross-check: another login there = refused.
+// Without an author (a local run) the wip/<login>/ branch names the seat.
+// Usage: node scripts/lane-check <changed-files.txt> <branch> [<base ref>] [<PR author>], from the repo root. The lanes come from team/lanes.json on
+// the BASE ref (origin/main), so a PR can't widen its own lane; without a base ref, from the checked-out file. CI runs the BASE ref's copy of this
+// script (ci.yml), so a PR can't swap it either.
+// Locally:  node scripts/lane-check <(git diff --name-only --no-renames origin/main...HEAD) "$(git branch --show-current)" origin/main
+// Exit 0 = ok or nothing to check (no lanes yet, no seat known); exit 1 = one line per file outside the seat's lane.
+// Node built-ins only (JSON + path matching; node is on every GitHub runner and in the Codespace image). No require/import, so it runs
+// the same whether or not the root package.json says "type": "module".
+'use strict';
+const fs = process.getBuiltinModule('node:fs');
+const path = process.getBuiltinModule('node:path');
+const { execFileSync } = process.getBuiltinModule('node:child_process');
+
+// Same match as the board's file claims: a path ending in / is a folder prefix, anything else an exact file.
+const covers = (lanePath, file) => (lanePath.endsWith('/') ? file.startsWith(lanePath) : file === lanePath);
+// Free for every seat: each worker commits its own handoff note there (skill handoff-note); same list as the runner's pre-push check.
+const FREE = ['team/notes/'];
+const login = (s) => String(s || '').trim().toLowerCase(); // wip branches carry the login lower-cased (GitHub logins ignore case)
+
+function check(lanesDoc, branch, author, files) {
+  const lanes = Array.isArray(lanesDoc?.lanes) ? lanesDoc.lanes : [];
+  if (!lanes.length) return { skip: 'no lanes set for this team' };
+  const m = /^wip\/([^/]+)\//.exec(branch || '');
+  if (/\[bot\]$/.test(author || '')) return { skip: `the PR author ${author} is an app, not a seat` };
+  const seat = login(author) || login(m?.[1]);
+  if (!seat) return { skip: `no seat: no PR author and branch "${branch || '?'}" is not wip/<login>/...` };
+  if (m && login(m[1]) !== seat) return { seat, bad: [`branch ${branch}: names seat ${login(m[1])}, but the PR is by ${seat}. Push your work to wip/${seat}/..., or ask the lead.`] };
+  const lead = login(lanesDoc.lead);
+  const bad = [];
+  for (const file of files) {
+    if (FREE.some((p) => covers(p, file))) continue;
+    const lane = lanes.find((l) => (l.paths || []).some((p) => covers(p, file)));
+    if (lane && lane.seat) {
+      if (login(lane.seat) !== seat) bad.push(`${file}: in lane ${lane.name} (${lane.person || lane.seat}). Post a handoff to that lane, or ask the lead.`);
+    } else if (lane && seat !== lead) {
+      bad.push(`${file}: in lane ${lane.name}, which has no seat yet (only the Lead changes it). Ask the lead.`);
+    } else if (!lane && seat !== lead) {
+      bad.push(`${file}: in the lead lane (no lane covers it; only the Lead${lead ? ` (${lead})` : ''} changes it). Post a handoff to the lead.`);
+    }
+  }
+  return { seat, bad };
+}
+
+function main(argv) {
+  const [changedFile, branch, base, author] = argv;
+  if (!changedFile) { console.error('usage: node scripts/lane-check <changed-files.txt> <branch> [<base ref>] [<PR author>]'); return 2; }
+  const root = process.cwd(); // the repo root (CI runs a copy of this script from outside the checkout)
+  let text = null;
+  if (base) {
+    try { text = execFileSync('git', ['show', `${base}:team/lanes.json`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { /* not on the base yet */ }
+  } else {
+    try { text = fs.readFileSync(path.join(root, 'team', 'lanes.json'), 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  }
+  let doc = {};
+  try { if (text !== null) doc = JSON.parse(text); } catch (e) { console.error(`lane-check: team/lanes.json is not valid JSON (${e.message})`); return 1; }
+  const files = fs.readFileSync(changedFile, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
+  const r = check(doc, branch, author, files);
+  if (r.skip) { console.log(`lane-check: skipped, ${r.skip}.`); return 0; }
+  for (const b of r.bad) console.log(`lane-check: ${b}`);
+  console.log(`lane-check: ${r.bad.length ? 'FAIL' : 'ok'} (${files.length} file(s), seat ${r.seat})`);
+  return r.bad.length ? 1 : 0;
+}
+
+process.exitCode = main(process.argv.slice(2));

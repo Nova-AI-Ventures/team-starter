@@ -8,17 +8,21 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 ## Read first
 - `team/standards.md`: how this team works (branches, tests, CI, ship checks). Then call `standards_get` (nova-team MCP):
   where your team head overrode a rule, follow the override, not the default.
+- `team/TEAM-GUIDELINES.md`: what this product looks like inside (design system, code structure, architecture, naming, lanes), kept
+  by the Lead Shepherd. Find and reuse before you build.
 - `team/goal.md`: what the team is building right now.
 - `team/decisions.md`: decisions in force. Do not reopen them; ask your Shepherd.
-- `team/shepherd.md`: how a Shepherd (one per person) runs its workers.
+- `team/shepherd.md`: how a Shepherd (one per person) runs its workers; `team/roles/<role>.md`: a worker's role brief.
 - `team/notes/`: handoff notes from earlier sessions.
 - `.agents/skills/`: team skills (`.claude/skills` points to the same folder).
 
 ## Work rules
 0. New project → `projects/<project>/<part>` (site, app, api ...), code for several projects in `shared/` (team/standards.md [layout], [scale]). Never restructure an existing repo on your own; propose a plan to the head.
-1. Before you edit: post a short plan on the team board and claim the files (`nova-team` MCP: `board_post`, `claim_files`).
-2. If the board warns about an overlap, stop and ask your Shepherd.
-3. Small commits on your own branch or worktree. Release your claims when done (`release_files`).
+1. Before you edit: claim the files (`nova-team` MCP: `claim_files`), inside your lane (`lanes_list`). Shepherds post the plan on the
+   board; workers tell their Shepherd, never the board.
+2. If a claim warns about an overlap or another lane, stop and ask your Shepherd.
+3. Small commits on your own branch or worktree. Release your claims when done (`release_files`). A worker reports each state change
+   to its Shepherd (`worker_state`: working, needs_decision, needs_direction, blocked, finished).
 4. Before you stop or your context gets long: write a handoff note (skill `handoff-note`).
 5. Never read, copy, print or commit sign-in files or keys (`.credentials.json`, `auth.json`, `.env`, the runner token).
 

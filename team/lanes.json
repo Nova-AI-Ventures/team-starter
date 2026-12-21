@@ -1,0 +1,6 @@
+{
+  "_note": "Team lanes, machine-readable (team/TEAM-GUIDELINES.md \"Lanes\"). Nova writes this file from the lanes the Lead sets (lane_set); do not edit by hand. CI reads it in scripts/lane-check. No lanes = every path is open to every seat.",
+  "version": 0,
+  "lead": null,
+  "lanes": []
+}

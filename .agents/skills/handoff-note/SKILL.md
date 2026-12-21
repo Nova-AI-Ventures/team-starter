@@ -10,4 +10,5 @@ Write `team/notes/<yyyy-mm-dd>-<your-agent-name>.md` (append if it exists) with:
 - **Open:** what is left, in order, with owners.
 - **Watch out:** anything surprising a fresh session must know.
 
-Keep it under 20 lines. Then post one line on the team board (`board_post`): "handoff: team/notes/<file>".
+Keep it under 20 lines. Then say where it is: a worker tells its Shepherd (`worker_state` with the note path); a Shepherd posts one
+line on the team board (`board_post`): "handoff: team/notes/<file>". Workers never post on the board.
