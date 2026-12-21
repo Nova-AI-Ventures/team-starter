@@ -2,7 +2,7 @@
 name: deploy-website-cloudflare
 description: Deploy the team's website from GitHub to Cloudflare Workers with tests on every PR, a preview link per PR, zero-downtime deploys on merge and one-step rollback. Use when setting up hosting, deploying, shipping, previewing or rolling back a site.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   short-description: GitHub to Cloudflare deploys with previews and rollback
 ---
 Cloudflare's own GitHub connection builds and deploys the site. No deploy token goes into GitHub, and you never deploy from your own
@@ -39,7 +39,11 @@ this: `owner_request {kind: "other", reason: "Set up Cloudflare deploys for <rep
    then add it in `wrangler.jsonc` (in a PR): `"routes": [{ "pattern": "www.<domain>", "custom_domain": true }]`. Cloudflare makes the DNS
    record and the certificate on the next deploy.
 7. **Protection, once (head, Cloudflare dashboard; recipes in `web-build-standards`).**
-   - Turnstile widget (invisible) with the site's domains; site key in the code, secret in step 4.
+   - Only when the build needs Turnstile (a form, sign-in or sign-up): the person creates the invisible widget once in the dashboard
+     (Turnstile → **Add widget**, the site's domains). The Code with Nova token can't make widgets (a Cloudflare limit). The site key goes
+     in the code (it's public). For the secret you run `npx wrangler secret put TURNSTILE_SECRET_KEY` and the person pastes it at that
+     hidden prompt (or the Worker → Settings → **Variables and Secrets**, step 4). Never ask for it in chat; never put it in git.
+     Previews use Cloudflare's Turnstile test keys.
    - Security → Security rules → one **rate limiting rule** on sign-in, sign-up, reset and form paths.
    - SSL/TLS **Full (strict)** + Always Use HTTPS (attach_domain turns these on); Bot Fight Mode only with verified bots allowed.
 

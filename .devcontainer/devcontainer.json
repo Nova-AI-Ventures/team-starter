@@ -17,8 +17,8 @@
     "DISABLE_AUTOUPDATER": "1",
     "CWN_APP_URL": "https://codewithnova.com",
     // nova-runner release served by the app (D31); post-create verifies this sha256 before unpacking.
-    "NOVA_RUNNER_VERSION": "0.4.1",
-    "NOVA_RUNNER_SHA256": "fc48a804cecc54fdaec502f8edc7d0f6cac6f0b8a88b823091c808fe42d321db",
+    "NOVA_RUNNER_VERSION": "0.4.2",
+    "NOVA_RUNNER_SHA256": "579fe985f7dcd0f03d80fa0bf8d6ac6386d3b83d3175fcd94a4e4fbaa07e9efc",
     // D39: Claude sign-in, transcripts and resume ids. Under /workspaces so they survive a container rebuild (home is wiped on
     // every rebuild), but outside the repo folder /workspaces/<repo>, so never committed. post-create.sh makes it (mode 700).
     "CLAUDE_CONFIG_DIR": "/workspaces/.nova/claude",

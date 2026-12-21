@@ -5,7 +5,7 @@ Each rule has an id in brackets. **Your team head can override any rule:** call 
 of a session. Where it returns an override for an id, follow the override instead of the default here. This file is the
 read-only default; don't edit it to change a rule (the head does that in Settings, and every change is logged in decisions).
 
-## Repo layout and scale
+## Repo layout
 - **[layout]** One folder per project, one sub-folder per deployable part; grows from one page to many apps with no restructure.
   - Day one, even for a single page: `projects/<project>/` per independent project, with its deployable parts inside (`site/`, `app/`, `api/` ...),
     e.g. `projects/bakery/site`. `shared/<name>` = code used by several projects. The repo root keeps only repo-wide files: `team/`, `.agents/`,
@@ -17,10 +17,15 @@ read-only default; don't edit it to change a rule (the head does that in Setting
   - CI builds, tests and deploys only the parts a change touches (a change in `shared/` or the lockfile touches every part that uses it).
     The required PR check always runs and works out the changed parts itself.
   - Existing repo that doesn't follow this: never restructure it on your own. New projects go into `projects/<project>/`; moving existing code is a plan you propose to the head.
-- **[scale]** New apps and services are built to scale from day one; spend only with the head's OK.
+
+## Reliable, scalable, fast
+- **[scale]** Reliable, scalable, fast from day one; spend only with the head's OK.
   - Stateless: no files on the server's disk, no in-memory state between requests. Data in a managed database (D1 or managed Postgres), never files or SQLite on a server disk.
   - Health check route, deploys only by a CI-gated merge, one-step rollback, zero downtime, slim deploys (only the changed folder builds; under 90 s).
-  - Before launch or an expected traffic jump: load test the preview (fictional data, fake payments and email, deleted after) and read error rate, CPU and duration (p99).
+  - Backups on, and a restore tested once before launch. Errors are logged and alerted, never swallowed.
+  - Performance budget: fast first load, small images (WebP/AVIF, sized), caching + CDN, no N+1 queries, indexes on hot queries.
+  - Every outside call has a timeout and a retry with backoff; slow work goes to a queue, not the request. Fail safe: degrade, don't crash.
+  - Before launch or an expected traffic jump: load test the preview (fictional data, fake payments and email, deleted after) and read error rate, CPU and duration (p99). No scaling claim without one.
   - Start on free tiers; upgrade only when a measured limit gets close. A paid plan or upgrade is a PAID action: the team head's alone.
 
 ## Branching and merging (trunk-based)
@@ -80,17 +85,31 @@ read-only default; don't edit it to change a rule (the head does that in Setting
   - References, not copies: OWASP Top 10 (https://owasp.org/Top10/), WCAG 2.2 (https://www.w3.org/TR/WCAG22/),
     Google code review guide (https://google.github.io/eng-practices/), your language's official style guide.
 
+## Consistency
+- **[consistency]** One design system, one code structure, one architecture: find and reuse before you build.
+  - Before building, search the repo for the existing component, helper, token or pattern and reuse or extend it; no parallel styles, one-off patterns or duplicate helpers.
+  - A new pattern only with a one-line why in the PR and in `team/decisions.md`; then it is THE pattern and the old one moves to it.
+  - Every hand-off is checked against these standards before merge; "it works" is not enough.
+
+## Split work by role
+- **[roles]** Split the work by role, like a studio: the Shepherd leads, each worker has one role.
+  - Shepherd: plans, splits, assigns, keeps these standards, merges. Designer: design system, mockups, UI review. Dev: one area each (its folder or part), builds and tests it. Researcher: facts, docs, options with a recommendation, no product code. Tester: gates, end-to-end and visual tests; reports what breaks, doesn't fix it.
+  - Start each worker with its role so it gets that role's brief and skills: one task, one role.
+  - A small job (one file, one fix) needs one dev worker; don't split for the sake of it.
+
 ## Bot friendly (websites)
 - **[botfriendly]** Public pages: real HTML, meta + schema, sitemap; good bots welcome.
   - Real HTML on first load (server render or prerender), semantic tags, one h1, alt text, phone-first, fast (Core Web Vitals).
   - Every page: title, meta description, canonical, Open Graph; schema.org JSON-LD that fits (Organization, LocalBusiness, Product).
   - robots.txt linking sitemap.xml; 301 moved pages and extra domains to one primary domain; never block verified bots; private, admin and preview pages noindex. Recipes: skill `web-build-standards`.
 
-## Bot protection (sign-in and forms)
-- **[botprotect]** Sign-in and forms: Turnstile + server verify, rate limits, no account leaks.
-  - Invisible Cloudflare Turnstile on sign-in, sign-up, reset, code send and public forms; verify every token on the server (secret in Cloudflare Variables and Secrets; dev value on the Environment page), single use; honeypot field; a visible fallback check so real people never get stuck.
-  - Rate limits per IP and per email (Cloudflare WAF rule + the app); codes and links expire fast, work once, backoff after misses; the same answer whether an account exists or not.
-  - HTTPS only (SSL Full strict, HSTS), CSP + frame-ancestors + Referrer-Policy, cookies HttpOnly + Secure + SameSite, CSRF protection, production secrets only in Cloudflare.
+## Bot and attack protection
+- **[botprotect]** Public forms and APIs: Turnstile + server verify, rate limits, WAF on, validate on the server, secrets only in secrets.
+  - Every public form (sign-up, sign-in, reset, code send, contact, checkout): invisible Cloudflare Turnstile; verify every token on the server, single use; honeypot field; a visible fallback check so real people never get stuck. The person makes the widget once in the Cloudflare dashboard (the Code with Nova token can't); site key in the code, secret via `npx wrangler secret put TURNSTILE_SECRET_KEY` (the person pastes it at that prompt, never in chat).
+  - Rate limits on sign-in and every public API, per IP and per email (Cloudflare WAF rule + the app); codes and links expire fast, work once, backoff after misses; the same answer whether an account exists or not.
+  - Cloudflare WAF on with the managed rules; Bot Fight Mode only with verified bots allowed.
+  - Never trust client input: validate type, length and allowed values on the server for every request (browser checks only help the user).
+  - Secrets only in secrets (Cloudflare Variables and Secrets; dev values on the Environment page), never in code, git, logs or chat. HTTPS only (SSL Full strict, HSTS), CSP + frame-ancestors + Referrer-Policy, cookies HttpOnly + Secure + SameSite, CSRF protection.
 
 ## Deploying a website
 - **[deploy]** Websites: Cloudflare builds from GitHub; preview per PR; merge = zero-downtime deploy.

@@ -15,9 +15,9 @@
     },
     {
       "id": "scale",
-      "section": "Repo layout and scale",
-      "title": "New apps and services are built to scale from day one; spend only with the head's OK",
-      "details": "Stateless, data in a managed database (D1 or managed Postgres), never files or SQLite on a server disk. Health check, CI-gated merge deploys, one-step rollback, zero downtime, slim deploys under 90 s. Load test the preview with fictional data before launch or a traffic jump; read error rate, CPU and p99. Start free; upgrade on a measured limit; any paid plan is the head's call.",
+      "section": "Reliable, scalable, fast",
+      "title": "Reliable, scalable, fast from day one; spend only with the head's OK",
+      "details": "Stateless + managed database (no server disk state); health check, CI-gated zero-downtime deploys, one-step rollback. Backups + a tested restore; errors logged and alerted, never swallowed. Performance budget: fast first load, small images, caching/CDN, no N+1, indexes on hot queries. Timeouts + retries on outside calls, queues for slow work, fail safe. Load test before launch or any scaling claim. Free tiers first; upgrades are the head's call.",
       "params": {
         "deploy_max_s": 90
       }
@@ -130,6 +130,20 @@
       "params": {}
     },
     {
+      "id": "consistency",
+      "section": "Consistency",
+      "title": "One design system, one code structure, one architecture: find and reuse before you build",
+      "details": "Search for the existing component, helper, token or pattern and reuse or extend it; no parallel styles, one-off patterns or duplicate helpers. A new pattern only with a one-line why (PR + team/decisions.md), then it is THE pattern. Every hand-off is checked against these standards before merge.",
+      "params": {}
+    },
+    {
+      "id": "roles",
+      "section": "Split work by role",
+      "title": "Split the work by role, like a studio: the Shepherd leads, each worker has one role",
+      "details": "Shepherd plans, splits, assigns, keeps the standards, merges. Designer: design system, mockups, UI review. Dev: one area each, builds + tests it. Researcher: facts, docs, options + recommendation, no product code. Tester: gates, e2e + visual tests, reports what breaks. Each worker starts with its role (brief + skills); a small job needs one dev worker.",
+      "params": {}
+    },
+    {
       "id": "botfriendly",
       "section": "Bot friendly (websites)",
       "title": "Public pages: real HTML, meta + schema, sitemap; good bots welcome",
@@ -138,9 +152,9 @@
     },
     {
       "id": "botprotect",
-      "section": "Bot protection (sign-in and forms)",
-      "title": "Sign-in and forms: Turnstile + server verify, rate limits, no account leaks",
-      "details": "Invisible Turnstile + server-side verify (single use) on sign-in, sign-up, reset, code send, public forms, with a visible fallback. Rate limits per IP + email, short single-use codes, same answer for unknown accounts. HTTPS/HSTS, security headers, secure cookies, CSRF, production secrets only in Cloudflare (Environment = dev values).",
+      "section": "Bot and attack protection",
+      "title": "Public forms and APIs: Turnstile + server verify, rate limits, WAF on, validate on the server, secrets only in secrets",
+      "details": "Invisible Turnstile + server-side verify (single use) on every public form (sign-up, sign-in, reset, code send, contact, checkout), with a visible fallback; the person makes the widget once, secret via wrangler secret put. Rate limits on sign-in + every public API (per IP + email), short single-use codes, same answer for unknown accounts. WAF managed rules on. Validate all client input on the server. Secrets only in secrets (never code, git, logs, chat); HTTPS/HSTS, security headers, secure cookies, CSRF.",
       "params": {}
     },
     {
