@@ -7,7 +7,7 @@
       "id": "layout",
       "section": "Repo layout and scale",
       "title": "One folder per project, one sub-folder per deployable part; grows from one page to many apps with no restructure",
-      "details": "Day one, even for one page: projects/<project>/<part> (site, app, api ...), shared/<name> for code used by several projects. Root = repo-wide files only. One part = one deploy with its own config, scripts, preview and domain; env/secrets per project. Across projects only via shared/ by package name, so a project can move to its own repo intact. CI builds/tests/deploys only touched parts; the required PR check always runs. Existing repos: never restructure on your own; new projects go into projects/<project>/; a move is a plan for the head.",
+      "details": "Day one, even for one page: projects/<project>/<part> (site, app, api ...), shared/<name> for code used by several projects. Root = repo-wide files only. One part = one deploy with its own config, scripts, preview and domain; env/secrets per project. Across projects only via shared/ by package name, so a project can move to its own repo intact. CI builds/tests/deploys only touched parts; the required PR check always runs. Existing repos: never restructure on your own; new projects go into projects/<project>/; a move is a plan for the owner.",
       "params": {
         "projects_dir": "projects",
         "shared_dir": "shared"
@@ -16,8 +16,8 @@
     {
       "id": "scale",
       "section": "Reliable, scalable, fast",
-      "title": "Reliable, scalable, fast from day one; spend only with the head's OK",
-      "details": "Stateless + managed database (no server disk state); health check, CI-gated zero-downtime deploys, one-step rollback. Backups + a tested restore; errors logged and alerted, never swallowed. Performance budget: fast first load, small images, caching/CDN, no N+1, indexes on hot queries. Timeouts + retries on outside calls, queues for slow work, fail safe. Load test before launch or any scaling claim. Free tiers first; upgrades are the head's call.",
+      "title": "Reliable, scalable, fast from day one; spend only with the owner's OK",
+      "details": "Stateless + managed database (no server disk state); health check, CI-gated zero-downtime deploys, one-step rollback. Backups + a tested restore; errors logged and alerted, never swallowed. Performance budget: fast first load, small images, caching/CDN, no N+1, indexes on hot queries. Timeouts + retries on outside calls, queues for slow work, fail safe. Load test before launch or any scaling claim. Free tiers first; upgrades are the owner's call.",
       "params": {
         "deploy_max_s": 90
       }
@@ -38,7 +38,7 @@
     {
       "id": "main",
       "section": "Branching and merging",
-      "title": "Never force-push main; the head approves every ship",
+      "title": "Never force-push main; the owner approves every ship",
       "details": "On free GitHub plans these are team rules checked by Nova, not enforced by GitHub.",
       "params": {
         "force_push_main": false,
@@ -85,7 +85,7 @@
       "id": "batch",
       "section": "Tests and CI",
       "title": "Ship in batches; hotfix path for urgent",
-      "details": "Ship finished, tested changes together. Urgent: hotfix branch, smallest change + test, head approves.",
+      "details": "Ship finished, tested changes together. Urgent: hotfix branch, smallest change + test, owner approves.",
       "params": {
         "ship_mode": "batch"
       }
@@ -161,7 +161,7 @@
       "id": "deploy",
       "section": "Deploying a website",
       "title": "Websites: Cloudflare builds from GitHub; preview per PR; merge = zero-downtime deploy",
-      "details": "Cloudflare Workers via Cloudflare's own GitHub connection (no deploy token in GitHub); one-time setup by the head with skill deploy-website-cloudflare. Every PR: CI green + Cloudflare preview checked on phone and desktop. Merge to main (head approves) is the only deploy; never wrangler deploy by hand. Rollback in Cloudflare, then git revert. Site secrets in Cloudflare; Environment = dev values.",
+      "details": "Cloudflare Workers via Cloudflare's own GitHub connection (no deploy token in GitHub); one-time setup by the owner with skill deploy-website-cloudflare. Every PR: CI green + Cloudflare preview checked on phone and desktop. Merge to main (owner approves) is the only deploy; never wrangler deploy by hand. Rollback in Cloudflare, then git revert. Site secrets in Cloudflare; Environment = dev values.",
       "params": {}
     },
     {

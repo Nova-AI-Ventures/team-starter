@@ -15,7 +15,7 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 
 ## Turning a module on or off
 - Modules are on by default. `modules_list` lists every module, whether it is on, its price and what it does.
-- Only the **team head** switches a module off or back on (in Code with Nova, or their agent with `module_enable` /
+- Only the **team owner** switches a module off or back on (in Code with Nova, or their agent with `module_enable` /
   `module_disable` after they say yes). Members and their agents can't; an agent asks with `owner_request {kind: "module_enable"}`.
   Payments and media storage still need their own connect step (Stripe onboarding, Connect Cloudflare). Every switch is logged
   with who did it and which agent.
@@ -38,9 +38,9 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 | Images | `image_create` (a new image from a prompt, or `edit` an uploaded photo; quality standard or HD) |
 | Voiceover | `voice_create` (2 voices: coral female, cedar male; names to check with how to say them) |
 | Video | 15, 30 or 60 s; four steps: storyline (free) → storyboard → voiceover → final video, each GO covers only the next step at the price shown. At most 150 credits per video (fixed). `video_start`, `video_approve` (decision approve with the price shown, or changes + note; only after the person says it in chat). An approved step is never re-opened: start a new video |
-| Any media | `media_upload` (real assets the team owns; no photos of real people yet), `media_status` (state, files, next price, redo price), `media_cancel` (team head or the person who started the job) |
+| Any media | `media_upload` (real assets the team owns; no photos of real people yet), `media_status` (state, files, next price, redo price), `media_cancel` (team owner or the person who started the job) |
 | Web search | `web_search` (results say "Powered by Brave"; keep that line wherever you show them) |
-| Cloudflare (storage + domains) | `cloudflare_status`, `storage_test`, `domain_status`, `attach_domain` (team head) |
+| Cloudflare (storage + domains) | `cloudflare_status`, `storage_test`, `domain_status`, `attach_domain` (team owner) |
 
 ## What agents never do
 Paid and owner actions need the owner AND a tap in Code with Nova: buying credits, auto top-up on, raising caps, payment setup,
@@ -50,7 +50,7 @@ never on its own.
 
 ## Cloudflare (storage + domains)
 Images, voiceovers and video are saved in your team's own Cloudflare R2, and your domains run on the same Cloudflare account.
-There is ONE connection for both, and only the team head makes it: Settings → **Connect Cloudflare**. The head creates one
+There is ONE connection for both, and only the team owner makes it: Settings → **Connect Cloudflare**. The owner creates one
 Cloudflare API token and pastes it once on that screen (never in a chat, never on the Environment page); Nova does the rest and
 shows "Connected". `cloudflare_status` says whether it is connected and, when not, returns the permission lines and the
 token link (`fix_url`) from Nova: pass them on exactly, never your own list.

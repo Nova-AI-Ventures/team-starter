@@ -7,7 +7,7 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 
 ## Read first
 - `team/standards.md`: how this team works (branches, tests, CI, ship checks). Then call `standards_get` (nova-team MCP):
-  where your team head overrode a rule, follow the override, not the default.
+  where your team owner overrode a rule, follow the override, not the default.
 - `team/TEAM-GUIDELINES.md`: what this product looks like inside (design system, code structure, architecture, naming, lanes), kept
   by the Lead Shepherd. Find and reuse before you build.
 - `team/goal.md`: what the team is building right now.
@@ -17,7 +17,7 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 - `.agents/skills/`: team skills (`.claude/skills` points to the same folder).
 
 ## Work rules
-0. New project → `projects/<project>/<part>` (site, app, api ...), code for several projects in `shared/` (team/standards.md [layout], [scale]). Never restructure an existing repo on your own; propose a plan to the head.
+0. New project → `projects/<project>/<part>` (site, app, api ...), code for several projects in `shared/` (team/standards.md [layout], [scale]). Never restructure an existing repo on your own; propose a plan to the owner.
 1. Before you edit: claim the files (`nova-team` MCP: `claim_files`), inside your lane (`lanes_list`). Shepherds post the plan on the
    board; workers tell their Shepherd, never the board.
 2. If a claim warns about an overlap or another lane, stop and ask your Shepherd.
@@ -29,8 +29,8 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 ## Nova modules (image, video, voiceover, web search, AI chatbot, payments, and new ones)
 - At the start of a task, call `modules_list` (nova-team MCP): every module, on/off, its price in whole credits from the Nova catalog
   (1 credit = $0.10), what it does. Nova skills: see `.agents/skills/INDEX.md` (or `skills_list`, with a keyword to search). More in `docs/modules.md`.
-- Modules are on by default. Only the team head switches one off or back on: their agent calls `module_enable` / `module_disable`
-  after the head says yes. A member's agent asks with `owner_request {kind: "module_enable"}` and tells the person. Quote prices only
+- Modules are on by default. Only the team owner switches one off or back on: their agent calls `module_enable` / `module_disable`
+  after the owner says yes. A member's agent asks with `owner_request {kind: "module_enable"}` and tells the person. Quote prices only
   from `modules_list` or the tool's quote, never from memory. A module's skill installs itself; follow its `SKILL.md`.
 - Spending credits that are already in the wallet, within the caps, is fine when the person asked for the work (each media gate: after the
   person says GO in chat, call `video_approve`; never approve on your own).
