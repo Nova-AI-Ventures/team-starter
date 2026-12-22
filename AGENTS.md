@@ -24,7 +24,10 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 3. Small commits on your own branch or worktree. Release your claims when done (`release_files`). A worker reports each state change
    to its Shepherd (`worker_state`: working, needs_decision, needs_direction, blocked, finished).
 4. Before you stop or your context gets long: write a handoff note (skill `handoff-note`).
-5. Never read, copy, print or commit sign-in files or keys (`.credentials.json`, `auth.json`, `.env`, the runner token).
+5. Every piece of work is a task (skill `tasks`) with an objective, acceptance items and guardrails. Accept it (`task_update`), post at
+   milestones (long tasks: every cadence) with evidence on every update (a sha, a test result or a link), tick the acceptance items, mark it
+   done; the Shepherd closes it with a close note.
+6. Never read, copy, print or commit sign-in files or keys (`.credentials.json`, `auth.json`, `.env`, the runner token).
 
 ## Nova modules (image, video, voiceover, web search, AI chatbot, payments, and new ones)
 - At the start of a task, call `modules_list` (nova-team MCP): every module, on/off, its price in whole credits from the Nova catalog
