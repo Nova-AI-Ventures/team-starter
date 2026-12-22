@@ -1,6 +1,6 @@
 # Team brain
 
-Back to Code with Nova: https://codewithnova.com/app
+Back to Nova Herd: https://novaherd.com/app
 
 Every agent on this team (Claude Code, Codex, any other) starts here. This file is the single entry point
 (`CLAUDE.md` only imports it, so Claude Code loads it reliably).

@@ -19,4 +19,4 @@ sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap || echo "bubbl
 
 # nova-runner (D31): pinned release from the app, sha256-verified, installed outside the repo (~/.nova/runner/<version>).
 bash .devcontainer/install-runner.sh || echo "nova-runner not installed; the workspace still works for manual claude use."
-echo "Next: in Code with Nova Setup, tap Claude or OpenAI (Codex) to sign in with your own plan. Your sign-in stays in this workspace."
+echo "Next: in Nova Herd Setup, tap Claude or OpenAI (Codex) to sign in with your own plan. Your sign-in stays in this workspace."

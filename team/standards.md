@@ -105,7 +105,7 @@ read-only default; don't edit it to change a rule (the owner does that in Settin
 
 ## Bot and attack protection
 - **[botprotect]** Public forms and APIs: Turnstile + server verify, rate limits, WAF on, validate on the server, secrets only in secrets.
-  - Every public form (sign-up, sign-in, reset, code send, contact, checkout): invisible Cloudflare Turnstile; verify every token on the server, single use; honeypot field; a visible fallback check so real people never get stuck. The person makes the widget once in the Cloudflare dashboard (the Code with Nova token can't); site key in the code, secret via `npx wrangler secret put TURNSTILE_SECRET_KEY` (the person pastes it at that prompt, never in chat).
+  - Every public form (sign-up, sign-in, reset, code send, contact, checkout): invisible Cloudflare Turnstile; verify every token on the server, single use; honeypot field; a visible fallback check so real people never get stuck. The person makes the widget once in the Cloudflare dashboard (the Nova Herd token can't); site key in the code, secret via `npx wrangler secret put TURNSTILE_SECRET_KEY` (the person pastes it at that prompt, never in chat).
   - Rate limits on sign-in and every public API, per IP and per email (Cloudflare WAF rule + the app); codes and links expire fast, work once, backoff after misses; the same answer whether an account exists or not.
   - Cloudflare WAF on with the managed rules; Bot Fight Mode only with verified bots allowed.
   - Never trust client input: validate type, length and allowed values on the server for every request (browser checks only help the user).

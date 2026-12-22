@@ -2,7 +2,7 @@
 # Codespaces wrapper (D9): the only place that knows about Codespaces. Finds the pairing token and starts the runner.
 # The runner core itself is workspace-agnostic (same runner on a laptop or VM).
 set -uo pipefail
-echo "Back to Code with Nova: ${CWN_APP_URL:-https://codewithnova.com}/app"
+echo "Back to Nova Herd: ${CWN_APP_URL:-https://novaherd.com}/app"
 runner="${NOVA_RUNNER_HOME:-$HOME/.nova/runner}/${NOVA_RUNNER_VERSION:-none}/bin/nova-runner.js"
 # runner ≥ 0.4.0 updates itself (plan §4) and flips ~/.nova/runner/current: start that one when it is newer than the pin (the pin = the
 # first-boot seed); a rebuilt Codespace boots on the pin and is updated at connect
@@ -20,7 +20,7 @@ if [ -z "${CWN_PAIRING_TOKEN:-}" ] && [ ! -f "$token_file" ]; then
   node "$runner" pair --app "${CWN_APP_URL}" >>"${HOME}/.cache/nova-runner/runner.log" 2>&1 || true
 fi
 if [ -z "${CWN_PAIRING_TOKEN:-}" ] && [ ! -f "$token_file" ]; then
-  echo "Not paired yet: open Setup in Code with Nova and tap Connect GitHub again (log: ~/.cache/nova-runner/runner.log)."
+  echo "Not paired yet: open Setup in Nova Herd and tap Connect GitHub again (log: ~/.cache/nova-runner/runner.log)."
   exit 0
 fi
 if [ -z "${CWN_PAIRING_TOKEN:-}" ] && [ "$(stat -c %a "$token_file")" != "600" ]; then

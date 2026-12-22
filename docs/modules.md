@@ -10,12 +10,12 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 - Redos: a valid result you ask to redo (request changes, override, a re-take) is charged again at the step price, shown first;
   a failed generation (provider error or failed quality check) is free.
 - `credits_balance` shows the balance, what is reserved for running jobs, the caps and auto top-up.
-- Buying credits, auto top-up, raising caps and payment setup are the **team owner's** alone, in Code with Nova.
+- Buying credits, auto top-up, raising caps and payment setup are the **team owner's** alone, in Nova Herd.
   An agent or member asks with `owner_request`; the owner gets a Needs-you card with a one-tap link.
 
 ## Turning a module on or off
 - Modules are on by default. `modules_list` lists every module, whether it is on, its price and what it does.
-- Only the **team owner** switches a module off or back on (in Code with Nova, or their agent with `module_enable` /
+- Only the **team owner** switches a module off or back on (in Nova Herd, or their agent with `module_enable` /
   `module_disable` after they say yes). Members and their agents can't; an agent asks with `owner_request {kind: "module_enable"}`.
   Payments and media storage still need their own connect step (Stripe onboarding, Connect Cloudflare). Every switch is logged
   with who did it and which agent.
@@ -43,7 +43,7 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 | Cloudflare (storage + domains) | `cloudflare_status`, `storage_test`, `domain_status`, `attach_domain` (team owner) |
 
 ## What agents never do
-Paid and owner actions need the owner AND a tap in Code with Nova: buying credits, auto top-up on, raising caps, payment setup,
+Paid and owner actions need the owner AND a tap in Nova Herd: buying credits, auto top-up on, raising caps, payment setup,
 connecting Cloudflare, publishing the chatbot, approving refunds. Agents (even the owner's own) get `human_only` /
 `owner_only` and the Shepherd sends `owner_request` instead (a worker asks its Shepherd). A media gate GO may come from an agent, but
 only after the person says GO to their Shepherd (a worker gets the GO from its Shepherd); never on its own.

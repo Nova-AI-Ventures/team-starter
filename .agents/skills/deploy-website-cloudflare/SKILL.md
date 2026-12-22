@@ -40,7 +40,7 @@ this: `owner_request {kind: "other", reason: "Set up Cloudflare deploys for <rep
    record and the certificate on the next deploy.
 7. **Protection, once (owner, Cloudflare dashboard; recipes in `web-build-standards`).**
    - Only when the build needs Turnstile (a form, sign-in or sign-up): the person creates the invisible widget once in the dashboard
-     (Turnstile → **Add widget**, the site's domains). The Code with Nova token can't make widgets (a Cloudflare limit). The site key goes
+     (Turnstile → **Add widget**, the site's domains). The Nova Herd token can't make widgets (a Cloudflare limit). The site key goes
      in the code (it's public). For the secret you run `npx wrangler secret put TURNSTILE_SECRET_KEY` and the person pastes it at that
      hidden prompt (or the Worker → Settings → **Variables and Secrets**, step 4). Never ask for it in chat; never put it in git.
      Previews use Cloudflare's Turnstile test keys.

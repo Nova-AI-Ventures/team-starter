@@ -2,17 +2,19 @@
 name: plan-and-credits
 description: The team's plan (Basic free or Pro), member limits, per-member monthly credits, auto top-up and spend caps, and what an agent may change. Use when someone asks about the plan, upgrading, a full team, credits running out, a paused member, auto top-up or a spend cap.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   short-description: Plan, credits and who may change them
 ---
 Basic is free: the IDE, agents, the board and invites never cost credits. Paid add-ons (modules that cost credits, voice) use the team's
 credits and wait until the owner's card check has passed. Only the team owner changes money settings, and money only moves with the
-owner's own tap in Code with Nova.
+owner's own tap in Nova Herd.
 
 ## Read (any member)
 - `plan_status`: plan, team and member limits, people now, card check, auto top-up, your own monthly limit. Call it first.
 - `member_credits`: the owner sees every member's limit and use this month; a member sees their own row.
 - `credits_balance`: the team wallet in whole credits (1 credit = $0.10).
+- `credits_history` (the owner's agent only): one row per charge or credit, who, balance after, and totals per person for a period
+  (item, member, dates; default this month). A member's agent gets `owner_only`: say only the owner sees it; their own use is in `plan_status`.
 
 ## Change (the owner's own agent, only after the owner said yes in this chat)
 - Done at once: block a member, set a LOWER monthly limit (`member_credit_set`), turn auto top-up OFF, set a LOWER spend cap

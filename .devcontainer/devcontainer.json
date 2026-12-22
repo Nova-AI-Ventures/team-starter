@@ -1,9 +1,9 @@
 // Team workspace (D6/D7): each builder opens a Codespace from this repo, billed as the team chose on GitHub.
 // Installs the official, unmodified Claude Code and Codex CLI (both pinned) and the nova-runner; postStart starts the runner,
-// which pairs itself (D93) and connects OUT to Code with Nova. No ports are forwarded. No "secrets" block: GitHub would show it as
+// which pairs itself (D93) and connects OUT to Nova Herd. No ports are forwarded. No "secrets" block: GitHub would show it as
 // 'Recommended secrets' on Create codespace (owner 2026-12-20); a CWN_PAIRING_TOKEN someone sets anyway is still read by post-start.sh.
 {
-  "name": "Code with Nova team workspace",
+  "name": "Nova Herd team workspace",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/git:1": {}
@@ -15,7 +15,7 @@
     // Which plan runs the agents: "claude" (default) or "codex" (the builder's ChatGPT plan).
     "NOVA_RUNNER_BACKEND": "claude",
     "DISABLE_AUTOUPDATER": "1",
-    "CWN_APP_URL": "https://codewithnova.com",
+    "CWN_APP_URL": "https://novaherd.com",
     // nova-runner release served by the app (D31); post-create verifies this sha256 before unpacking.
     "NOVA_RUNNER_VERSION": "0.4.6",
     "NOVA_RUNNER_SHA256": "4a7a7612457ef45ef3766e3a7e5f32e52845fd05e9835702d938e426ab6c61ea",
