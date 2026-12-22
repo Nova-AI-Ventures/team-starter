@@ -45,8 +45,8 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 ## What agents never do
 Paid and owner actions need the owner AND a tap in Code with Nova: buying credits, auto top-up on, raising caps, payment setup,
 connecting Cloudflare, publishing the chatbot, approving refunds. Agents (even the owner's own) get `human_only` /
-`owner_only` and send `owner_request` instead. A media gate GO may come from an agent, but only after the person says GO in chat;
-never on its own.
+`owner_only` and the Shepherd sends `owner_request` instead (a worker asks its Shepherd). A media gate GO may come from an agent, but
+only after the person says GO to their Shepherd (a worker gets the GO from its Shepherd); never on its own.
 
 ## Cloudflare (storage + domains)
 Images, voiceovers and video are saved in your team's own Cloudflare R2, and your domains run on the same Cloudflare account.

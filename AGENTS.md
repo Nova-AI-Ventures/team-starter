@@ -28,15 +28,18 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
    milestones (long tasks: every cadence) with evidence on every update (a sha, a test result or a link), tick the acceptance items, mark it
    done; the Shepherd closes it with a close note.
 6. Never read, copy, print or commit sign-in files or keys (`.credentials.json`, `auth.json`, `.env`, the runner token).
+7. People talk only to their Shepherd. A worker never asks, tells or waits on its person: questions → `ask_shepherd`, news →
+   `worker_state` / `send_to_shepherd`, a blocked step → your Shepherd decides it (the approve prompt goes there by itself). Agents run in auto
+   mode; only spend, deletes, secrets and public posting reach the person. Open warnings: `warnings_list` (critical first, with the fix).
 
 ## Nova modules (image, video, voiceover, web search, AI chatbot, payments, and new ones)
 - At the start of a task, call `modules_list` (nova-team MCP): every module, on/off, its price in whole credits from the Nova catalog
   (1 credit = $0.10), what it does. Nova skills: see `.agents/skills/INDEX.md` (or `skills_list`, with a keyword to search). More in `docs/modules.md`.
 - Modules are on by default. Only the team owner switches one off or back on: their agent calls `module_enable` / `module_disable`
-  after the owner says yes. A member's agent asks with `owner_request {kind: "module_enable"}` and tells the person. Quote prices only
+  after the owner says yes. A member's Shepherd asks with `owner_request {kind: "module_enable"}` and tells the person (a worker: ask your Shepherd). Quote prices only
   from `modules_list` or the tool's quote, never from memory. A module's skill installs itself; follow its `SKILL.md`.
 - Spending credits that are already in the wallet, within the caps, is fine when the person asked for the work (each media gate: after the
-  person says GO in chat, call `video_approve`; never approve on your own).
+  person says GO to their Shepherd, the Shepherd calls `video_approve` or tells its worker to; never approve on your own).
 - PAID actions are the team owner's alone: buying credits, top-ups, auto top-up, raising caps, payment setup, anything that charges a card.
-  Never try them for someone else. Use `owner_request` to send the team owner a Needs-you card with a one-tap link, and tell the person.
+  Never try them for someone else. A Shepherd uses `owner_request` (a Needs-you card with a one-tap link) and tells the person; a worker asks its Shepherd.
 - Every switch you make is logged with your name and agent; say what you turned on or off.
