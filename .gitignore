@@ -16,3 +16,5 @@ node_modules/
 # Nova module skills: the skill index and the runner's staging folder are written by the runner, never committed (D80).
 .agents/skills/INDEX.md
 .agents/.staging/
+# G1: sync/ = files that sync between a person's workspaces (Nova, through the team's R2), never git
+/sync/

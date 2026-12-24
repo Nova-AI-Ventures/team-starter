@@ -1,0 +1,3 @@
+#!/bin/sh
+# Secrets never on disk (AGENTS.md rule 6): blocks a commit holding a secret file, a key/token or a team Environment value.
+exec node scripts/secret-scan --staged

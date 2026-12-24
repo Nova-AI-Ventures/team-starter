@@ -17,6 +17,9 @@ npm install -g "@openai/codex@${codex_version}"
 [ "$(codex --version)" = "codex-cli ${codex_version}" ] || { echo "codex --version did not report codex-cli ${codex_version}" >&2; exit 1; }
 sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap || echo "bubblewrap not installed; Codex may not be able to sandbox commands."
 
+# Secrets never on disk: the team's pre-commit secret scan (.githooks/pre-commit), unless this repo already has its own hooks path.
+git config --get core.hooksPath >/dev/null || git config core.hooksPath .githooks
+
 # nova-runner (D31): pinned release from the app, sha256-verified, installed outside the repo (~/.nova/runner/<version>).
 bash .devcontainer/install-runner.sh || echo "nova-runner not installed; the workspace still works for manual claude use."
 echo "Next: in Nova Herd Setup, tap Claude or OpenAI (Codex) to sign in with your own plan. Your sign-in stays in this workspace."

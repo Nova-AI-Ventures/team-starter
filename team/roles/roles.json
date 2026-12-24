@@ -3,10 +3,10 @@
   "version": 1,
   "aliases": { "general": "dev", "ui": "designer", "tests": "tester" },
   "roles": [
-    { "id": "dev", "brief": "team/roles/dev.md", "skills": ["board-posting", "handoff-note", "web-build-standards"] },
-    { "id": "designer", "brief": "team/roles/designer.md", "skills": ["board-posting", "handoff-note", "web-build-standards", "image"] },
-    { "id": "researcher", "brief": "team/roles/researcher.md", "skills": ["handoff-note", "web-search"] },
-    { "id": "tester", "brief": "team/roles/tester.md", "skills": ["board-posting", "handoff-note", "run-tests"] },
+    { "id": "dev", "brief": "team/roles/dev.md", "skills": ["board-posting", "handoff-note"] },
+    { "id": "designer", "brief": "team/roles/designer.md", "skills": ["board-posting", "handoff-note", "nova-make-images"] },
+    { "id": "researcher", "brief": "team/roles/researcher.md", "skills": ["handoff-note"] },
+    { "id": "tester", "brief": "team/roles/tester.md", "skills": ["board-posting", "handoff-note", "nova-check-page-speed"] },
     { "id": "review", "brief": "team/roles/review.md", "skills": ["handoff-note"] }
   ]
 }

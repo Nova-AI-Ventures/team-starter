@@ -1,0 +1,27 @@
+#!/usr/bin/env node
+// Handoff notes carry a **Memory:** line (AGENTS.md rule 8: project memory lives in the repo, never only in a tool's private memory).
+// Called by CI on every PR (Handoff notes step; run it by hand before a push too). Checks only the notes this branch adds or changes (vs the PR base, else origin/main) plus uncommitted ones,
+// so older notes never fail a run. No git or no base yet = nothing to compare, exit 0.
+// Usage: node scripts/notes-check [base-ref]
+// Node built-ins only; no require/import, so it runs the same whether or not the root package.json says "type": "module".
+'use strict';
+const fs = process.getBuiltinModule('node:fs');
+const path = process.getBuiltinModule('node:path');
+const { spawnSync } = process.getBuiltinModule('node:child_process');
+
+const DIR = 'team/notes';
+const LINE = /^\s*[-*]\s+\*\*Memory:\*\*\s*\S/m;
+const root = process.cwd(); // the repo root (scripts/check cd's there first)
+const git = (...a) => { const r = spawnSync('git', a, { cwd: root, encoding: 'utf8' }); return r.status === 0 ? r.stdout : null; };
+
+const base = process.argv[2] || (process.env.GITHUB_BASE_REF ? `origin/${process.env.GITHUB_BASE_REF}` : 'origin/main');
+const files = new Set();
+const add = (out) => { for (const f of (out || '').split('\n')) if (f.startsWith(`${DIR}/`) && f.endsWith('.md') && !f.endsWith('/README.md')) files.add(f); };
+if (git('rev-parse', '--verify', '--quiet', `${base}^{commit}`) !== null) add(git('diff', '--name-only', '--no-renames', '--diff-filter=AM', `${base}...HEAD`, '--', DIR));
+add(git('diff', '--name-only', '--no-renames', '--diff-filter=AM', 'HEAD', '--', DIR));
+add(git('ls-files', '--others', '--exclude-standard', '--', DIR));
+
+const bad = [...files].sort().filter((f) => fs.existsSync(path.join(root, f)) && !LINE.test(fs.readFileSync(path.join(root, f), 'utf8')));
+for (const f of bad) console.log(`notes-check: ${f} has no **Memory:** line (AGENTS.md rule 8; skill handoff-note): what moved into the repo, or "none".`);
+if (bad.length) process.exit(1);
+console.log(`notes-check: ${files.size} new or changed note(s), ok.`);

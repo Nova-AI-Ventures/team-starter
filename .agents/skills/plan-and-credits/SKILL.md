@@ -2,11 +2,13 @@
 name: plan-and-credits
 description: The team's plan (Basic free or Pro), member limits, per-member monthly credits, auto top-up and spend caps, and what an agent may change. Use when someone asks about the plan, upgrading, a full team, credits running out, a paused member, auto top-up or a spend cap.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   short-description: Plan, credits and who may change them
+  brief: "The plan, credits and spend caps, and who may change them."
+  asks_first: "false"
 ---
 Basic is free: the IDE, agents, the board and invites never cost credits. Paid add-ons (modules that cost credits, voice) use the team's
-credits and wait until the owner's card check has passed. Only the team owner changes money settings, and money only moves with the
+credits and wait for the owner's first top-up (it saves the card; there is no separate card step). Only the team owner changes money settings, and money only moves with the
 owner's own tap in Nova Herd.
 
 ## Read (any member)
@@ -20,14 +22,15 @@ owner's own tap in Nova Herd.
 - Done at once: block a member, set a LOWER monthly limit (`member_credit_set`), turn auto top-up OFF, set a LOWER spend cap
   (`credits_settings`).
 - A confirm card for the owner (Needs you → Confirm): unblock, a higher limit, `raise` (doubles the limit), no limit, auto top-up ON (ask for
-  the amount and the "when credits drop to" number first), a higher or removed cap. Say "It is on your Needs-you page; nothing changes until
+  "below $" and "add $" first, and send them in credits), a higher or removed cap. Say "It is on your Needs-you page; nothing changes until
   you tap Confirm." Never say it is done.
-- Upgrade to Pro: `upgrade_request` gives the owner the Billing link. Only the owner upgrades there.
+- More teams or members (Pro, by arrangement): `upgrade_request` gives the owner the Reach out link (an email to Nova with the team filled
+  in). Only the owner sends it.
 
 ## A member's agent
 - Never changes these. Say: "Only the owner can change this. Want me to ask <owner>?" (the owner's first name from `plan_status`). On a yes,
   send `owner_request` with kind `credits_member` (more credits), `upgrade_pro` (Pro), `caps_raise` or `auto_topup_on`, and tell the person
-  it was sent. Ask once; don't retry. A missing card is asked for you (the owner already has the card); never send one for it.
+  it was sent. Ask once; don't retry. A missing card is asked for you (the owner already has a Needs-you card to top up once); never send one for it.
 
 ## When a tool answers 402
 `card_required`, `member_paused` or `member_limit_reached`: tell the person the one line the tool gives, as given. Nothing was charged.

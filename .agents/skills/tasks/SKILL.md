@@ -4,6 +4,8 @@ description: Projects and tasks on the team board (nova-team MCP). Every piece o
 metadata:
   version: "0.1.0"
   short-description: Every piece of work is a written-up task: accept, update with evidence, done; the Shepherd closes
+  brief: "Every piece of work as a task: accept, update, done."
+  asks_first: "false"
 ---
 A **project** is an outcome with its tasks; a sub-project (one level) is a part for another Shepherd. A **task** has ONE owner agent.
 Every change posts one line on the thread (board ref `task:<id>` / `project:<id>`); you never post it twice.

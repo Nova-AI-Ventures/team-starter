@@ -97,6 +97,13 @@ read-only default; don't edit it to change a rule (the owner does that in Settin
   - Start each worker with its role so it gets that role's brief and skills: one task, one role.
   - A small job (one file, one fix) needs one dev worker; don't split for the sake of it.
 
+## Agents do the work
+- **[doitself]** The agent does every step a team tool or a connected service can do; the person only does what needs a human.
+  - Never hand the person dashboard clicks, console steps or commands that a tool or a connection could do.
+  - Ask only for what needs a human, once, in one message, with the defaults filled in: a yes to spend, a first sign-in or connect, a legal confirm, an email only they receive.
+  - A needed service isn't connected or lacks a permission: ONE Connect card in the chat (the pre-ticked Create link, paste once, verified), then carry on and do the rest; the same for every service.
+  - A tool is missing: say in one line what it would need and call `capability_gap`; never give the manual steps. If the work can't wait, ask for the one smallest human step and say it's a stopgap.
+
 ## Bot friendly (websites)
 - **[botfriendly]** Public pages: real HTML, meta + schema, sitemap; good bots welcome.
   - Real HTML on first load (server render or prerender), semantic tags, one h1, alt text, phone-first, fast (Core Web Vitals).
@@ -113,7 +120,7 @@ read-only default; don't edit it to change a rule (the owner does that in Settin
 
 ## Deploying a website
 - **[deploy]** Websites: Cloudflare builds from GitHub; preview per PR; merge = zero-downtime deploy.
-  - Hosting = Cloudflare Workers with Cloudflare's own GitHub connection (no deploy token in GitHub). One-time setup by the owner: skill `deploy-website-cloudflare`.
+  - Hosting = Cloudflare Workers with Cloudflare's own GitHub connection (no deploy token in GitHub). One-time setup: skill `deploy-website-cloudflare` (you do it; the owner only connects the repo and pastes the token).
   - Every PR: CI green + the Cloudflare preview link checked on phone and desktop. Merge to main (owner approves) = the only way to deploy; never `wrangler deploy` by hand.
   - Rollback: previous version in Cloudflare (Deployments → Rollback), then `git revert` on main.
   - Site secrets live in Cloudflare (Variables and Secrets); the Environment page holds dev values only.

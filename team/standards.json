@@ -42,7 +42,7 @@
       "details": "On free GitHub plans these are team rules checked by Nova, not enforced by GitHub.",
       "params": {
         "force_push_main": false,
-        "ship_approver": "head"
+        "ship_approver": "owner"
       }
     },
     {
@@ -144,6 +144,13 @@
       "params": {}
     },
     {
+      "id": "doitself",
+      "section": "Agents do the work",
+      "title": "The agent does every step a team tool or a connected service can do; the person only does what needs a human",
+      "details": "Never hand the person dashboard, console or manual steps a tool or connection could do. Ask only for what needs a human (a spend yes, a first sign-in or connect, a legal confirm, an email only they receive), once, with defaults filled in. A needed service isn't connected or lacks a permission: one Connect card in the chat (pre-ticked Create link, paste once, verified), then carry on and do the rest. A tool is missing: say what it would need and call capability_gap, never the manual steps; if the work can't wait, ask for the one smallest human step as a stopgap.",
+      "params": {}
+    },
+    {
       "id": "botfriendly",
       "section": "Bot friendly (websites)",
       "title": "Public pages: real HTML, meta + schema, sitemap; good bots welcome",
@@ -161,7 +168,7 @@
       "id": "deploy",
       "section": "Deploying a website",
       "title": "Websites: Cloudflare builds from GitHub; preview per PR; merge = zero-downtime deploy",
-      "details": "Cloudflare Workers via Cloudflare's own GitHub connection (no deploy token in GitHub); one-time setup by the owner with skill deploy-website-cloudflare. Every PR: CI green + Cloudflare preview checked on phone and desktop. Merge to main (owner approves) is the only deploy; never wrangler deploy by hand. Rollback in Cloudflare, then git revert. Site secrets in Cloudflare; Environment = dev values.",
+      "details": "Cloudflare Workers via Cloudflare's own GitHub connection (no deploy token in GitHub); one-time setup with skill deploy-website-cloudflare (the agent does it; the owner only connects the repo and pastes the token). Every PR: CI green + Cloudflare preview checked on phone and desktop. Merge to main (owner approves) is the only deploy; never wrangler deploy by hand. Rollback in Cloudflare, then git revert. Site secrets in Cloudflare; Environment = dev values.",
       "params": {}
     },
     {
