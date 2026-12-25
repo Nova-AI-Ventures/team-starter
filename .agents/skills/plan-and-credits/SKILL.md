@@ -24,8 +24,8 @@ owner's own tap in Nova Herd.
 - A confirm card for the owner (Needs you → Confirm): unblock, a higher limit, `raise` (doubles the limit), no limit, auto top-up ON (ask for
   "below $" and "add $" first, and send them in credits), a higher or removed cap. Say "It is on your Needs-you page; nothing changes until
   you tap Confirm." Never say it is done.
-- More teams or members (Pro, by arrangement): `upgrade_request` gives the owner the Reach out link (an email to Nova with the team filled
-  in). Only the owner sends it.
+- More teams or members (Pro, $19 per member a month): `upgrade_request` gives the owner the upgrade link (Billing, or the Reach out
+  email while self-serve Pro is off). Only the owner uses it.
 
 ## A member's agent
 - Never changes these. Say: "Only the owner can change this. Want me to ask <owner>?" (the owner's first name from `plan_status`). On a yes,

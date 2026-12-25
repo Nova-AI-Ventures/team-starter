@@ -9,7 +9,7 @@
     "ghcr.io/devcontainers/features/git:1": {}
   },
   "containerEnv": {
-    "CLAUDE_CODE_VERSION": "2.1.281",
+    "CLAUDE_CODE_VERSION": "2.1.358",
     // D35: official Codex CLI, pinned to the version the runner's codex adapter is built and tested against.
     "CODEX_VERSION": "0.179.0",
     // Which plan runs the agents: "claude" (default) or "codex" (the builder's ChatGPT plan).
@@ -17,8 +17,8 @@
     "DISABLE_AUTOUPDATER": "1",
     "CWN_APP_URL": "https://novaherd.com",
     // nova-runner release served by the app (D31); post-create verifies this sha256 before unpacking.
-    "NOVA_RUNNER_VERSION": "0.4.8",
-    "NOVA_RUNNER_SHA256": "290125fd92b72b5a896696b31caa14ad095489f8d039f2bff8efb6a1aacaa915",
+    "NOVA_RUNNER_VERSION": "0.4.13",
+    "NOVA_RUNNER_SHA256": "dce3dd765c1ba90f17386e2d96eceda530616642407a7a7846e3295530c7b36d",
     // D39: Claude sign-in, transcripts and resume ids. Under /workspaces so they survive a container rebuild (home is wiped on
     // every rebuild), but outside the repo folder /workspaces/<repo>, so never committed. post-create.sh makes it (mode 700).
     "CLAUDE_CONFIG_DIR": "/workspaces/.nova/claude",

@@ -1,4 +1,5 @@
 {
   "private": true,
-  "workspaces": ["projects/*/*", "shared/*"]
+  "workspaces": ["projects/*/*", "shared/*"],
+  "scripts": { "page-smoke": "node scripts/page-smoke.mjs" }
 }

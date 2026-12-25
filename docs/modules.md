@@ -22,7 +22,7 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 - Turning a module off keeps the balance; running jobs finish.
 
 ## Module skills
-- When a module is on, its skill installs into `.agents/skills/<module>/` in every workspace and worker worktree
+- When a module is on, its skill installs into `.agents/skills/<module>/` in every workspace and Herdie worktree
   (Claude Code reads it through `.claude/skills`, Codex reads `.agents/skills`; `web_search` gets the folder `web-search`).
   It is removed when the module is turned off.
 - Installed module files are git-ignored (they come back on enable). Write your team's own tips for a module in
@@ -45,8 +45,8 @@ set up in your workspace. No module keys ever enter this repo or a workspace.
 ## What agents never do
 Paid and owner actions need the owner AND a tap in Nova Herd: buying credits, auto top-up on, raising caps, payment setup,
 connecting Cloudflare, publishing the chatbot, approving refunds. Agents (even the owner's own) get `human_only` /
-`owner_only` and the Shepherd sends `owner_request` instead (a worker asks its Shepherd). A media gate GO may come from an agent, but
-only after the person says GO to their Shepherd (a worker gets the GO from its Shepherd); never on its own.
+`owner_only` and the Shepherd sends `owner_request` instead (a Herdie asks its Shepherd). A media gate GO may come from an agent, but
+only after the person says GO to their Shepherd (a Herdie gets the GO from its Shepherd); never on its own.
 
 ## Cloudflare (storage + domains)
 Images, voiceovers and video are saved in your team's own Cloudflare R2, and your domains run on the same Cloudflare account.

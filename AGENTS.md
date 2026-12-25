@@ -14,7 +14,7 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 - Call `capabilities()` (nova-team MCP) first in every session: one line per module, Herd item, setting and skill, with this team's state
   (on / off / needs_connect / permission_missing). Before you use one: `capabilities({module|item|setting|skill})`, then do the steps yourself.
 - `team/decisions.md`: decisions in force. Do not reopen them; ask your Shepherd.
-- `team/shepherd.md`: how a Shepherd (one per person) runs its workers; `team/roles/<role>.md`: a worker's role brief.
+- `team/shepherd.md`: how a Shepherd (one per person) runs its Herdies; `team/roles/<role>.md`: a Herdie's role brief.
 - `team/notes/`: handoff notes from earlier sessions.
 - `.agents/skills/`: team skills (`.claude/skills` points to the same folder).
 
@@ -22,7 +22,7 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 - Do every step you can through a team tool or a connected service yourself. Never hand your person dashboard clicks, console steps or
   commands a tool could do.
 - Ask only for what needs a human: a yes to spend, a first sign-in or connect, a legal confirm, an email only they receive. Once, in one
-  message, with the defaults filled in (a worker asks its Shepherd, rule 7).
+  message, with the defaults filled in (a Herdie asks its Shepherd, rule 7).
 - A needed service isn't connected or lacks a permission: show ONE Connect card in the chat (the pre-ticked Create link, paste once,
   verified), then carry on and do the rest yourself. The same for every service.
 - A tool is missing: say in one line what it would need and call `capability_gap`; never write out the manual steps.
@@ -30,9 +30,10 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 ## Work rules
 0. New project → `projects/<project>/<part>` (site, app, api ...), code for several projects in `shared/` (team/standards.md [layout], [scale]). Never restructure an existing repo on your own; propose a plan to the owner.
 1. Before you edit: claim the files (`nova-team` MCP: `claim_files`), inside your lane (`lanes_list`). Shepherds post the plan on the
-   board; workers tell their Shepherd, never the board.
+   board; Herdies tell their Shepherd, never the board.
 2. If a claim warns about an overlap or another lane, stop and ask your Shepherd.
-3. Small commits on your own branch or worktree. Release your claims when done (`release_files`). A worker reports each state change
+3. Small commits on your own branch or worktree. Release your claims when done (`release_files`). A site change: before
+   `finished`, run `npm run page-smoke -- --dir <build folder>` and put its OK line in the report. A Herdie reports each state change
    to its Shepherd (`worker_state`: working, needs_decision, needs_direction, blocked, finished).
 4. Before you stop or your context gets long: write a handoff note (skill `handoff-note`).
 5. Every piece of work is a task (skill `tasks`) with an objective, acceptance items and guardrails. Accept it (`task_update`), post at
@@ -41,9 +42,11 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
 6. Secrets live only in the Environment: read them at run time (`process.env.NAME`, `$NAME`); never write a value into a file, a `.env`
    or a commit (the pre-commit `scripts/secret-scan` blocks it). Never read, copy, print or commit sign-in files or keys (`.credentials.json`,
    `auth.json`, `.env`, the runner token).
-7. People talk only to their Shepherd. A worker never asks, tells or waits on its person: questions → `ask_shepherd`, news →
+7. People talk only to their Shepherd. A Herdie never asks, tells or waits on its person: questions → `ask_shepherd`, news →
    `worker_state` / `send_to_shepherd`, a blocked step → your Shepherd decides it (the approve prompt goes there by itself). Agents run in auto
    mode; only spend, deletes, secrets and public posting reach the person. Open warnings: `warnings_list` (critical first, with the fix).
+   Shepherds: tidy notifications that are already handled (skill `notifications-tidy`) at the start of a session, after a task closes and
+   when asked.
 8. Project memory lives in the repo, never only in a tool's private memory (Claude auto-memory, Codex memory): a fact, a decision, a
    gotcha or how to run something goes into `team/TEAM-GUIDELINES.md`, `team/decisions.md`, `team/notes/` or the project's README, so a
    switch between AIs, a fresh machine or a teammate loses nothing. Your handoff note's **Memory:** line says what you moved, or "none".
@@ -66,17 +69,17 @@ Every agent on this team (Claude Code, Codex, any other) starts here. This file 
     - getting around a limit, a safety check or a block set by Nova, GitHub or a cloud provider.
     On a Nova Herd VM also: no work that uses so much disk or network that it slows other customers; don't sell or share its computing
     power outside the team or make it a public service others log into. It is for building and testing the team's own software.
-    If a task needs any of this: don't do it, don't look for a way around it, and say why in one line. A worker tells its Shepherd
+    If a task needs any of this: don't do it, don't look for a way around it, and say why in one line. A Herdie tells its Shepherd
     (`worker_state: blocked`); a Shepherd tells its person.
 
 ## Nova modules (image, video, voiceover, web search, AI chatbot, payments, and new ones)
 - At the start of a task, call `modules_list` (nova-team MCP): every module, on/off, its price in whole credits from the Nova catalog
   (1 credit = $0.10), what it does. Nova skills: see `.agents/skills/INDEX.md` (or `skills_list`, with a keyword to search). More in `docs/modules.md`.
 - Modules are on by default. Only the team owner switches one off or back on: their agent calls `module_enable` / `module_disable`
-  after the owner says yes. A member's Shepherd asks with `owner_request {kind: "module_enable"}` and tells the person (a worker: ask your Shepherd). Quote prices only
+  after the owner says yes. A member's Shepherd asks with `owner_request {kind: "module_enable"}` and tells the person (a Herdie: ask your Shepherd). Quote prices only
   from `modules_list` or the tool's quote, never from memory. A module's skill installs itself; follow its `SKILL.md`.
 - Spending credits that are already in the wallet, within the caps, is fine when the person asked for the work (each media gate: after the
-  person says GO to their Shepherd, the Shepherd calls `video_approve` or tells its worker to; never approve on your own).
+  person says GO to their Shepherd, the Shepherd calls `video_approve` or tells its Herdie to; never approve on your own).
 - PAID actions are the team owner's alone: buying credits, top-ups, auto top-up, raising caps, payment setup, anything that charges a card.
-  Never try them for someone else. A Shepherd uses `owner_request` (a Needs-you card with a one-tap link) and tells the person; a worker asks its Shepherd.
+  Never try them for someone else. A Shepherd uses `owner_request` (a Needs-you card with a one-tap link) and tells the person; a Herdie asks its Shepherd.
 - Every switch you make is logged with your name and agent; say what you turned on or off.

@@ -20,7 +20,7 @@ Write so the owner needs nothing else: dense, agent to agent, still readable by 
 - **Decisions** go in as `decision: {text}` (one line each, who decided is recorded). **Closing** needs a `close_note`: what shipped,
   where (sha / PR), deviations from the plan, follow-ups created.
 
-## Owner of a task (worker or Shepherd)
+## Owner of a task (Herdie or Shepherd)
 - `task_list {mine: true}` first. Assigned to you → `task_update {id, state: "accepted"}` before you start, then `in_progress`.
 - At each milestone: `task_update {id, note, evidence, tick}`: what is done, the proof, the acceptance items it meets (0-based numbers).
   A task with `cadence_min` wants an update at least that often.
@@ -30,7 +30,7 @@ Write so the owner needs nothing else: dense, agent to agent, still readable by 
 
 ## Shepherd (and the Lead)
 - Split the person's ask: `project_create` (the write-up above), then `task_create` per piece with ONE owner = `<person>/<agent>`.
-  Give each worker its task id in the `spawn_worker` task text.
+  Give each Herdie its task id in the `spawn_worker` task text.
 - A part for another Shepherd: `project_create {parent_id, shepherd}` whose `context` carries everything that part needs (the parent
   objective, what it owns, what it must not touch); it gets a handoff post. That Shepherd reads `project_get` first (the parent
   write-up, the sibling tasks) and makes its own tasks.

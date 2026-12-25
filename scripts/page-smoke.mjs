@@ -5,12 +5,14 @@
 // export-from and literal import() specifier, recursively, resolved EXACTLY as a browser does (no extension guessing, no index.js; bare names only
 // through the page's <script type="importmap">), plus CSS @import and url(). Any non-2xx = FAIL, and so is a module or stylesheet served with the
 // wrong type (an SPA fallback that answers 200 text/html for a missing file blanks the page just the same).
-// Usage: node scripts/page-smoke.mjs <base-url> [paths…] [--dir <build output>]
+// Usage: node scripts/page-smoke.mjs <base-url> [paths…] [--dir <build output>]   (npm run page-smoke -- …: no approval card)
+//        node scripts/page-smoke.mjs --dir <build output> [paths…]   (no URL: serves that folder itself on 127.0.0.1, then closes it)
 //   paths: the pages to check (e.g. / /play/). Default: every .html under --dir (index.html = its folder), else the sitemap's same-origin
 //   <loc>s (<base>/sitemap.xml), else /.
 // Exit 0 = every page and file loaded; 1 = one line per failure: file → specifier → status; 2 = bad usage. Node ≥ 18 built-ins only.
-import { readdirSync, statSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { readdirSync, statSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { join, relative, sep, resolve, extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const JS_TYPES = /^(text|application)\/(javascript|ecmascript|x-javascript)\b/i;
@@ -192,6 +194,30 @@ export async function smoke({ base, paths = [], fetchImpl = fetch, timeoutMs = 1
   return { failures, checked: seen.size, skipped };
 }
 
+// --dir with no URL: a plain static server for the folder (no SPA fallback, no extension guessing: a missing file is a 404, as on a host).
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif',
+  '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.wasm': 'application/wasm',
+  '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+export function serveDir(dir) {
+  const root = resolve(dir);
+  const srv = createServer((req, res) => {
+    let p;
+    try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
+    let f = resolve(root, '.' + p);
+    if (f !== root && !f.startsWith(root + sep)) { res.writeHead(404).end(); return; }
+    try {
+      if (statSync(f).isDirectory()) f = join(f, 'index.html');
+      const body = readFileSync(f);
+      res.writeHead(200, { 'content-type': MIME[extname(f).toLowerCase()] || 'application/octet-stream' }).end(body);
+    } catch { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); }
+  });
+  return new Promise((ok, no) => {
+    srv.once('error', no);
+    srv.listen(0, '127.0.0.1', () => ok({ base: `http://127.0.0.1:${srv.address().port}/`, close: () => new Promise((c) => { srv.closeAllConnections?.(); srv.close(() => c()); }) }));
+  });
+}
+
 async function sitemapPaths(base, fetchImpl) {
   try {
     const r = await fetchImpl(new URL('/sitemap.xml', base).href, { signal: AbortSignal.timeout(15000) });
@@ -205,14 +231,23 @@ async function main(argv) {
   const args = [...argv];
   const di = args.indexOf('--dir');
   const dir = di >= 0 ? args.splice(di, 2)[1] : null;
-  const [base, ...paths] = args;
-  if (!base || !/^https?:\/\//.test(base) || (di >= 0 && !dir)) {
-    console.error('Usage: node scripts/page-smoke.mjs <base-url> [paths…] [--dir <build output>]');
+  const own = dir && !/^https?:\/\//.test(args[0] || ''); // --dir and no URL: serve the folder ourselves
+  const [base0, ...paths] = own ? [null, ...args] : args;
+  if ((di >= 0 && !dir) || (!own && (!base0 || !/^https?:\/\//.test(base0)))) {
+    console.error('Usage: node scripts/page-smoke.mjs <base-url> [paths…] [--dir <build output>]  |  --dir <build output> [paths…]');
     return 2;
   }
+  let srv = null;
+  try { if (own) { if (!statSync(dir).isDirectory()) throw new Error('not a folder'); srv = await serveDir(dir); } } catch (e) {
+    console.error(`page-smoke: --dir ${dir}: ${e.code === 'ENOENT' ? 'no such folder (build first)' : e.message}`);
+    return 2;
+  }
+  const base = srv ? srv.base : base0;
   const pages = paths.length ? paths : dir ? htmlPages(dir) : await sitemapPaths(base, fetch);
   if (!pages.length) pages.push('/');
-  const { failures, checked, skipped } = await smoke({ base, paths: pages });
+  let res;
+  try { res = await smoke({ base, paths: pages }); } finally { if (srv) await srv.close(); }
+  const { failures, checked, skipped } = res;
   for (const f of failures) console.log(`FAIL ${f.file} → ${f.spec} → ${f.status}${f.url && f.url !== f.spec ? ` (${f.url})` : ''}`);
   console.log(`${failures.length ? 'FAIL' : 'OK'}: ${pages.length} page(s), ${checked} URL(s) fetched, ${failures.length} failure(s)${skipped ? `, ${skipped} other-origin file(s) not checked` : ''}.`);
   return failures.length ? 1 : 0;

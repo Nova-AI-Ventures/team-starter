@@ -14,5 +14,5 @@ Write `team/notes/<yyyy-mm-dd>-<your-agent-name>.md` (append if it exists) with:
 - **Watch out:** anything surprising a fresh session must know.
 - **Memory:** what you moved from your tool's private memory into the repo (project memory lives in the repo, AGENTS.md rule 8), with paths, or "none".
 
-Keep it under 20 lines. Then say where it is: a worker tells its Shepherd (`worker_state` with the note path); a Shepherd posts one
-line on the team board (`board_post`): "handoff: team/notes/<file>". Workers never post on the board.
+Keep it under 20 lines. Then say where it is: a Herdie tells its Shepherd (`worker_state` with the note path); a Shepherd posts one
+line on the team board (`board_post`): "handoff: team/notes/<file>". Herdies never post on the board.

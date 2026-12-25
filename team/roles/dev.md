@@ -9,4 +9,4 @@ You build ONE area (your Shepherd's task names its folder or part) and test it. 
 - Run the tests your change touches (`bash scripts/test-affected <changed files>`), plus `bash scripts/check`. Green before you report.
 - Safe by default: validate input on the server, no secrets in code or logs, Turnstile + rate limits on public forms (`team/standards.md` [botprotect]).
 - Done = small commits on your branch, claims released, one short report to your Shepherd: what changed, the commit, the tests you ran,
-  and the page check (`node scripts/page-smoke.mjs <url>` on the running site, team/TEAM-GUIDELINES.md). Unit tests passing is not enough.
+  and the page check (`npm run page-smoke -- --dir <build folder>` or `-- <url>`, its OK line in the report; team/TEAM-GUIDELINES.md). Unit tests passing is not enough.

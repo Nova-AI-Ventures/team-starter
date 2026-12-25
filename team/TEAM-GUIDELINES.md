@@ -1,6 +1,6 @@
 # Team guidelines
 
-One product, many lanes. The Lead Shepherd (the team owner's) keeps this file; every Shepherd and worker follows it, on any AI tool.
+One product, many lanes. The Lead Shepherd (the team owner's) keeps this file; every Shepherd and Herdie follows it, on any AI tool.
 `AGENTS.md` points here; `CLAUDE.md` and other harness files only import `AGENTS.md` (`scripts/agent-files` checks it).
 How the team works (branches, tests, CI, ship checks) is in `team/standards.md`. This file says what THIS product looks like inside.
 Change it only through the Lead (a member's Shepherd posts a `question`). Replace each _placeholder_ with your team's real answer.
@@ -48,8 +48,8 @@ Change it only through the Lead (a member's Shepherd posts a `question`). Replac
 - Each member Shepherd works one lane: a set of folders and files the Lead assigns on the board (`team/lanes.json` is Nova's copy).
 - Only that lane's seat changes its files; a path in no lane belongs to the Lead (`team/notes/` is open to everyone for handoff notes).
   Work for another lane = a `handoff` to its seat.
-- Done = it runs (Nova default). Before a hand-off is mergeable: run the tests, start the site (`wrangler dev` / the dev server), then run
-  `node scripts/page-smoke.mjs <url>`: every page and every script/module/asset it loads returns 200 (no 404s). Unit tests passing is not enough.
+- Done = it runs (Nova default). Before a hand-off is mergeable: run the tests and the build, then
+  `npm run page-smoke -- --dir <build folder>` (or `-- <url>` on a running site), its OK line in the report: every page and every script/module/asset it loads returns 200 (no 404s). Unit tests passing is not enough.
 - Every `done` or `handoff` gets the Lead's consistency check against this file before merge: pass → merge, fail → a `blocker` with the rule.
   CI runs `scripts/lane-check` on every PR. The lane check guards honest agents; it does not stop a member who edits CI or pushes
   straight to main.

@@ -26,7 +26,7 @@
       "id": "branch",
       "section": "Branching and merging",
       "title": "Short branches, small PRs, squash merge",
-      "details": "One worktree + branch per worker, a day or two at most. About 100 changed lines; split over 1000. Rebase onto main before hand-off.",
+      "details": "One worktree + branch per Herdie, a day or two at most. About 100 changed lines; split over 1000. Rebase onto main before hand-off.",
       "params": {
         "branch_max_days": 2,
         "pr_lines_target": 100,
@@ -139,8 +139,8 @@
     {
       "id": "roles",
       "section": "Split work by role",
-      "title": "Split the work by role, like a studio: the Shepherd leads, each worker has one role",
-      "details": "Shepherd plans, splits, assigns, keeps the standards, merges. Designer: design system, mockups, UI review. Dev: one area each, builds + tests it. Researcher: facts, docs, options + recommendation, no product code. Tester: gates, e2e + visual tests, reports what breaks. Each worker starts with its role (brief + skills); a small job needs one dev worker.",
+      "title": "Split the work by role, like a studio: the Shepherd leads, each Herdie has one role",
+      "details": "Shepherd plans, splits, assigns, keeps the standards, merges. Designer: design system, mockups, UI review. Dev: one area each, builds + tests it. Researcher: facts, docs, options + recommendation, no product code. Tester: gates, e2e + visual tests, reports what breaks. Each Herdie starts with its role (brief + skills); a small job needs one dev Herdie.",
       "params": {}
     },
     {
@@ -182,7 +182,7 @@
       "id": "board",
       "section": "Board and messages",
       "title": "Board posts: plan, claim, done, blocked, question",
-      "details": "Short structured posts, decisions in the decisions log, one level up or down the tree. Shepherds post; workers report to their own Shepherd (worker_state), never on the board. A message is never an approval.",
+      "details": "Short structured posts, decisions in the decisions log, one level up or down the tree. Shepherds post; Herdies report to their own Shepherd (worker_state), never on the board. A message is never an approval.",
       "params": {}
     },
     {

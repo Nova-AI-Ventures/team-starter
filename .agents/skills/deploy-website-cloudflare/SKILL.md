@@ -2,7 +2,7 @@
 name: deploy-website-cloudflare
 description: Deploy the team's website from GitHub to Cloudflare Workers with tests on every PR, a preview link per PR, zero-downtime deploys on merge and one-step rollback. Use when setting up hosting, deploying, shipping, previewing or rolling back a site.
 metadata:
-  version: "0.3.4"
+  version: "0.3.5"
   short-description: GitHub to Cloudflare deploys with previews and rollback
   brief: "Deploy the site from GitHub to Cloudflare with previews and rollback."
   asks_first: "false"
@@ -31,9 +31,10 @@ ask for only the smallest step below, in one message (never the whole walkthroug
 2. **A. Connect (owner, human-only, once; Gap).** Check `cloudflare_status` first. Only the owner can approve the "Cloudflare Workers and
    Pages" GitHub app on their account, for this repo only. `capability_gap`, then `owner_request {kind: "other", reason: "Connect <repo>
    to Cloudflare Workers (GitHub app, this repo only)"}` with the repo name filled in.
-3. **B. Token paste (owner, human-only, once).** If `cloudflare_status` says not connected or a permission is missing: ONE Connect card
-   in the chat with its link (the Create link with the permissions pre-ticked) + permission lines exactly as given. The owner creates the
-   token and pastes it once there (never in chat); it is verified. Then carry on with every step below yourself.
+3. **B. Token paste (owner, human-only, once).** If `cloudflare_status` says not connected or a permission is missing: call `storage_test`
+   once; its refusal puts ONE Connect card in the chat with its link (the Create link with the permissions pre-ticked) + permission
+   lines exactly as given. The owner creates the token and pastes it once there (never in chat); it is verified. A missing connection
+   is never a `capability_gap`. Then carry on with every step below yourself.
 4. **Build settings (you; Gap).** Values to set: **Root directory** `projects/<project>/<part>`, **Build watch paths** (see "Several projects
    or parts"), build variable `SKIP_DEPENDENCY_INSTALL=1`, build command `npm ci && npm test && npm run build` (`npm ci` in the part folder
    finds the repo-top lockfile and installs that part with its `shared/` packages; a red main never deploys), deploy command
@@ -73,14 +74,18 @@ Each deployable part (`projects/<project>/<part>`) is its own Worker, connected 
   Cloudflare may evict an isolate any time and requests can hit different instances.
 - Data: D1 (managed, 30-day point-in-time restore on paid; 500 MB per database Free, 10 GB paid) or managed Postgres through a Hyperdrive binding
   (pooled connections) when data can outgrow 10 GB or another backend shares it. Never files.
+- D1 in a PR: the `d1_databases` binding in `wrangler.jsonc` + SQL files in `migrations/`, tested locally with an npm script
+  (`wrangler d1 migrations apply <db> --local`). Never run wrangler against the remote account: creating the remote database is a
+  **Gap** (`capability_gap`); it is applied on deploy.
 - Before launch: load test the PR's Preview URL with fictional data and test keys only, then the Worker's error rate, CPU time P99 and request duration P99.
   No tool reads them yet (**Gap**): `capability_gap`, then ask the owner for the 3 numbers.
   Keep it small: Free plan = 100,000 requests/day per account, 10 ms CPU per request (errors 1102 above it).
 - Start on Workers Free. Upgrade (Workers Paid, from $5/month) only when a metric nears a limit; it's a PAID action: `owner_request {kind: "other"}`. The owner can set a Workers spending limit.
 
 ## Every change (you)
-1. Small change on a work branch (team/standards.md). Before it is mergeable: run the tests, start the site (`wrangler dev` / the dev
-   server), then run `node scripts/page-smoke.mjs <url>`: every page and every script/module/asset it loads returns 200 (no 404s). Unit
+1. Small change on a work branch (team/standards.md). Before it is mergeable: run the tests and the build, then
+   `npm run page-smoke -- --dir <build folder>` (no server needed; `-- <url>` on a running site): every page and every
+   script/module/asset it loads returns 200 (no 404s). Unit
    tests passing is not enough. This local page check is the gate before `merge_branch`.
 2. A **Preview URL** exists only when the branch has a PR (Cloudflare comments it there). If there is one, run page-smoke on it too and
    check it on a phone and a desktop. A preview link is public (not indexed); don't put real customer data in it.
@@ -100,12 +105,12 @@ Each deployable part (`projects/<project>/<part>`) is its own Worker, connected 
 - **"Cannot find module" in the build:** dependencies weren't installed for the part: set `SKIP_DEPENDENCY_INSTALL=1` and start the build command with `npm ci` (step 4).
 - **"Worker name" error:** `name` in `wrangler.jsonc` must equal the Worker's name in Cloudflare.
 - **No Preview URL in the PR comment:** Enable Preview Builds is off, or `wrangler` is older than 4.135.0 in package.json.
-- **Blank page, tests green:** a page loads a file that 404s (e.g. an import without `.js`). `node scripts/page-smoke.mjs <url>` names it.
+- **Blank page, tests green:** a page loads a file that 404s (e.g. an import without `.js`). `npm run page-smoke -- --dir <build folder>` names it.
 - **Missing file / 404 on assets right after a deploy:** names aren't content-hashed, or the new build dropped files old pages still use.
 - **Custom domain error "existing CNAME":** a DNS record already sits on that name. Ask the owner; don't delete DNS records yourself.
 
 ## Self-check before you say "done" (all must be yes)
-1. `node scripts/page-smoke.mjs` passed on the local site (and on the Preview URL if there is a PR, checked on phone and desktop), and the
+1. `npm run page-smoke` passed on the build, its OK line in your report (and on the Preview URL if there is a PR, checked on phone and desktop), and the
    merge was `merge_branch` with Push to main or deploy on, or the owner merged or OK'd it.
 2. No secret in the diff, the repo, GitHub or the build log; production secrets are in Cloudflare only.
 3. `web-build-standards` self-check passes: real HTML, one h1, title + meta + canonical + OG, robots.txt + sitemap, private and preview
